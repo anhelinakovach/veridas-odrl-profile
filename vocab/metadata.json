@@ -1,0 +1,20 @@
+{
+  "title": "VERIDAS ODRL Profile",
+  "identifier": "https://w3id.org/veridas/odrl-profile",
+  "namespace": "https://w3id.org/veridas/ns#",
+  "version": "0.1.0",
+  "status": "Draft",
+  "modified": "2026-12-15",
+  "creator": "Anhelina Kovach",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "license_label": "CC BY 4.0",
+  "registration": "pending",
+  "repository": "https://github.com/anhelinakovach/veridas-odrl-profile",
+  "issued": "2026-12-15",
+  "w3id": {
+    "base": "https://anhelinakovach.github.io/veridas-odrl-profile",
+    "name": "Anhelina Kovach",
+    "email": "akovach@ikerlan.es",
+    "github": "anhelinakovach"
+  }
+}

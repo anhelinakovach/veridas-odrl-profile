@@ -1,0 +1,81 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/veridas/odrl-profile/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "https://example.org/agreements/veridas/05-quality-assertion",
+  "profile": "https://w3id.org/veridas/odrl-profile",
+  "dct:title": "05-quality-assertion",
+  "dct:description": "The provider must assert the quality of the asset that it delivers, namely the presence of three attributes, bounds on two values and conformity to a schema. The consumer may use the asset.",
+  "obligation": [
+    {
+      "assigner": "https://example.org/parties/consumer",
+      "assignee": "https://example.org/parties/provider",
+      "@type": "Duty",
+      "target": "https://example.org/assets/adult-census",
+      "action": {
+        "rdf:value": {
+          "@id": "veridas:assertQuality"
+        },
+        "refinement": [
+          {
+            "leftOperand": "program",
+            "operator": "eq",
+            "rightOperand": {
+              "@value": "2f7b71917628778476b7355d73f9c96f3ee701fb5185c83bf24bda56bc9a5f02",
+              "@type": "xsd:hexBinary"
+            }
+          },
+          {
+            "leftOperand": "requiredAttributes",
+            "operator": "eq",
+            "rightOperand": {
+              "@list": [
+                "id",
+                "age",
+                "sex"
+              ]
+            }
+          },
+          {
+            "leftOperand": "valueRanges",
+            "operator": "eq",
+            "rightOperand": {
+              "@value": [
+                {
+                  "attribute": "age",
+                  "min": 17,
+                  "max": 90
+                },
+                {
+                  "attribute": "hours_per_week",
+                  "min": 1,
+                  "max": 99
+                }
+              ],
+              "@type": "@json"
+            }
+          },
+          {
+            "leftOperand": "schemaDigest",
+            "operator": "eq",
+            "rightOperand": {
+              "@value": "123d1389891896c1712fb486e48dbcd9aec6556d14d7b12590dc99d82d513403",
+              "@type": "xsd:hexBinary"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "permission": [
+    {
+      "@type": "Permission",
+      "assigner": "https://example.org/parties/provider",
+      "assignee": "https://example.org/parties/consumer",
+      "target": "https://example.org/assets/adult-census",
+      "action": "use"
+    }
+  ]
+}

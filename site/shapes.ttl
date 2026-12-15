@@ -1,0 +1,240 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix veridas: <https://w3id.org/veridas/ns#> .
+
+<https://w3id.org/veridas/odrl-profile/shapes>
+    a owl:Ontology ;
+    dct:title "Conformance shapes of the VERIDAS ODRL Profile"@en ;
+    sh:declare
+        [ sh:prefix "veridas" ; sh:namespace "https://w3id.org/veridas/ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "odrl" ; sh:namespace "http://www.w3.org/ns/odrl/2/"^^xsd:anyURI ] ,
+        [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+veridas:RuleShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf odrl:action ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "missing refinement for {?lo} in the action {?act}" ;
+        sh:select """
+    SELECT $this ?act ?lo WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?act veridas:parameterSlot ?slot .
+      ?slot veridas:slotOperand ?lo .
+      FILTER NOT EXISTS { ?slot veridas:slotOptional true }
+      FILTER NOT EXISTS { ?a odrl:refinement ?c . ?c odrl:leftOperand ?lo }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "refinement on {?lo} is outside the parameters of {?act}" ;
+        sh:select """
+    SELECT $this ?act ?lo WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c . ?c odrl:leftOperand ?lo .
+      FILTER NOT EXISTS { ?act veridas:parameterSlot/veridas:slotOperand ?lo }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "left operand {?lo} is refined more than once" ;
+        sh:select """
+    SELECT $this ?lo WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c1, ?c2 .
+      ?c1 odrl:leftOperand ?lo . ?c2 odrl:leftOperand ?lo .
+      FILTER(?c1 != ?c2)
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "operator {?op} is not the admitted operator of {?lo}" ;
+        sh:select """
+    SELECT $this ?lo ?op WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c .
+      ?c odrl:leftOperand ?lo ; odrl:operator ?op ; odrl:rightOperand ?r .
+      ?lo veridas:admittedOperator ?adm .
+      FILTER(?op != ?adm)
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "right operand of {?lo} has the wrong datatype" ;
+        sh:select """
+    SELECT $this ?lo ?r WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c .
+      ?c odrl:leftOperand ?lo ; odrl:operator ?op ; odrl:rightOperand ?r .
+      ?lo veridas:rightOperandDatatype ?dt .
+      FILTER NOT EXISTS { ?lo veridas:listValued true }
+      FILTER(!isLiteral(?r) || datatype(?r) != ?dt)
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "right operand of {?lo} must be a non-empty list" ;
+        sh:select """
+    SELECT $this ?lo WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c .
+      ?c odrl:leftOperand ?lo ; odrl:operator ?op ; odrl:rightOperand ?r .
+      ?lo veridas:listValued true .
+      FILTER NOT EXISTS { ?r rdf:first ?x }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "element of the list of {?lo} has the wrong datatype" ;
+        sh:select """
+    SELECT $this ?lo ?x WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c .
+      ?c odrl:leftOperand ?lo ; odrl:operator ?op ; odrl:rightOperand ?r .
+      ?lo veridas:listValued true ; veridas:rightOperandDatatype ?dt .
+      ?r rdf:rest*/rdf:first ?x .
+      FILTER(!isLiteral(?x) || datatype(?x) != ?dt)
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "the list of {?lo} repeats {?x}" ;
+        sh:select """
+    SELECT DISTINCT $this ?lo ?x WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c .
+      ?c odrl:leftOperand ?lo ; odrl:rightOperand ?r .
+      ?lo veridas:listValued true .
+      ?r rdf:rest* ?n1 . ?n1 rdf:first ?x ; rdf:rest+ ?n2 . ?n2 rdf:first ?x .
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "right operand of {?lo} is outside its admitted range" ;
+        sh:select """
+    SELECT $this ?lo ?r WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?a odrl:refinement ?c .
+      ?c odrl:leftOperand ?lo ; odrl:operator ?op ; odrl:rightOperand ?r .
+      FILTER( (?lo IN (veridas:minClassSize, veridas:minGroupSize) && isLiteral(?r) && datatype(?r) = xsd:integer && xsd:integer(?r) < 2)
+           || (?lo = veridas:suppressedShare && isLiteral(?r) && datatype(?r) = xsd:decimal && (xsd:decimal(?r) < 0 || xsd:decimal(?r) >= 1))
+           || (?lo = veridas:fold && isLiteral(?r) && !(STR(?r) IN ("count", "sum", "mean")))
+           || (?lo IN (veridas:program, veridas:keyCommitment, veridas:schemaDigest) && isLiteral(?r) && STRLEN(STR(?r)) != 64)
+           || (?lo = veridas:earliestTimestamp && isLiteral(?r) && datatype(?r) = xsd:dateTime
+               && (?r < "1970-01-01T00:00:00Z"^^xsd:dateTime || ?r > "2106-02-07T06:28:15Z"^^xsd:dateTime
+                   || TZ(?r) != "Z" || SECONDS(?r) != FLOOR(SECONDS(?r)))) )
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "quasi-identifier {?q} is not a retained attribute" ;
+        sh:select """
+    SELECT $this ?q WHERE {
+      $this odrl:action ?a . ?a rdf:value veridas:kAnonymize ; odrl:refinement ?cq, ?ca .
+      ?cq odrl:leftOperand veridas:quasiIdentifiers ; odrl:rightOperand ?ql .
+      ?ca odrl:leftOperand veridas:retainedAttributes ; odrl:rightOperand ?al .
+      ?ql rdf:rest*/rdf:first ?q .
+      FILTER NOT EXISTS { ?al rdf:rest*/rdf:first ?q2 . FILTER(?q2 = ?q) }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "the sum and mean folds require a fold attribute" ;
+        sh:select """
+    SELECT $this WHERE {
+      $this odrl:action ?a . ?a rdf:value veridas:aggregateStatistics ; odrl:refinement ?cf .
+      ?cf odrl:leftOperand veridas:fold ; odrl:rightOperand ?f .
+      FILTER(STR(?f) IN ("sum", "mean"))
+      FILTER NOT EXISTS { ?a odrl:refinement ?c2 . ?c2 odrl:leftOperand veridas:foldAttribute }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "the count fold takes no fold attribute" ;
+        sh:select """
+    SELECT $this WHERE {
+      $this odrl:action ?a . ?a rdf:value veridas:aggregateStatistics ; odrl:refinement ?cf, ?c2 .
+      ?cf odrl:leftOperand veridas:fold ; odrl:rightOperand ?f .
+      FILTER(STR(?f) = "count")
+      ?c2 odrl:leftOperand veridas:foldAttribute .
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "the policy must declare the VERIDAS profile with odrl:profile" ;
+        sh:select """
+    SELECT $this WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?pol (odrl:obligation|odrl:permission|odrl:prohibition|(odrl:permission/odrl:duty)) $this .
+      FILTER NOT EXISTS { ?pol odrl:profile <https://w3id.org/veridas/odrl-profile> }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "an obligation must name its assignee, the obligated party" ;
+        sh:select """
+    SELECT $this WHERE {
+      $this odrl:action ?a .
+      OPTIONAL { ?a rdf:value ?v }
+      BIND(COALESCE(?v, ?a) AS ?act)
+      FILTER(isIRI(?act) && STRSTARTS(STR(?act), "https://w3id.org/veridas/ns#"))
+      ?pol odrl:obligation $this .
+      FILTER NOT EXISTS { $this odrl:assignee ?x }
+    }
+    """ ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://w3id.org/veridas/odrl-profile/shapes> ;
+        sh:message "a rule must have one action" ;
+        sh:select """
+    SELECT $this WHERE { $this odrl:action ?a1, ?a2 . FILTER(?a1 != ?a2) }
+    """ ]  .

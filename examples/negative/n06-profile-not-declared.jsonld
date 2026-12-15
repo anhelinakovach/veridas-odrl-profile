@@ -1,0 +1,54 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/veridas/odrl-profile/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "https://example.org/agreements/veridas/06-retention-filter",
+  "dct:title": "06-retention-filter",
+  "dct:description": "The consumer may archive the asset. Before archiving the consumer must drop the records collected before 2025-06-15T15:06:40Z.",
+  "permission": [
+    {
+      "@type": "Permission",
+      "assigner": "https://example.org/parties/provider",
+      "assignee": "https://example.org/parties/consumer",
+      "target": "https://example.org/assets/adult-census",
+      "action": "archive",
+      "duty": [
+        {
+          "@type": "Duty",
+          "target": "https://example.org/assets/adult-census",
+          "action": {
+            "rdf:value": {
+              "@id": "veridas:enforceRetention"
+            },
+            "refinement": [
+              {
+                "leftOperand": "program",
+                "operator": "eq",
+                "rightOperand": {
+                  "@value": "2b5a8012cb91926994f6fb305fabc50af44306b33780d07ba253b4800f61d8bc",
+                  "@type": "xsd:hexBinary"
+                }
+              },
+              {
+                "leftOperand": "timestampAttribute",
+                "operator": "eq",
+                "rightOperand": "collected"
+              },
+              {
+                "leftOperand": "earliestTimestamp",
+                "operator": "gteq",
+                "rightOperand": {
+                  "@value": "2025-06-15T15:06:40Z",
+                  "@type": "xsd:dateTime"
+                }
+              }
+            ]
+          },
+          "output": "https://example.org/assets/adult-census-retained"
+        }
+      ]
+    }
+  ]
+}

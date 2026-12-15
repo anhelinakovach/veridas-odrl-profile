@@ -1,0 +1,39 @@
+{
+ "@context": {
+  "veridas": "https://w3id.org/veridas/ns#",
+  "odrl": "http://www.w3.org/ns/odrl/2/",
+  "anonymize": "odrl:anonymize",
+  "derive": "odrl:derive",
+  "distribute": "odrl:distribute",
+  "archive": "odrl:archive",
+  "output": {
+   "@type": "@id",
+   "@id": "odrl:output"
+  },
+  "kAnonymize": "veridas:kAnonymize",
+  "aggregateStatistics": "veridas:aggregateStatistics",
+  "minimize": "veridas:minimize",
+  "pseudonymize": "veridas:pseudonymize",
+  "assertQuality": "veridas:assertQuality",
+  "enforceRetention": "veridas:enforceRetention",
+  "program": "veridas:program",
+  "retainedAttributes": "veridas:retainedAttributes",
+  "quasiIdentifiers": "veridas:quasiIdentifiers",
+  "generalization": "veridas:generalization",
+  "minClassSize": "veridas:minClassSize",
+  "suppressedShare": "veridas:suppressedShare",
+  "recordScope": "veridas:recordScope",
+  "groupKey": "veridas:groupKey",
+  "fold": "veridas:fold",
+  "foldAttribute": "veridas:foldAttribute",
+  "minGroupSize": "veridas:minGroupSize",
+  "pseudonymizedAttribute": "veridas:pseudonymizedAttribute",
+  "keyCommitment": "veridas:keyCommitment",
+  "requiredAttributes": "veridas:requiredAttributes",
+  "valueRanges": "veridas:valueRanges",
+  "schemaDigest": "veridas:schemaDigest",
+  "timestampAttribute": "veridas:timestampAttribute",
+  "earliestTimestamp": "veridas:earliestTimestamp",
+  "ParameterSlot": "veridas:ParameterSlot"
+ }
+}

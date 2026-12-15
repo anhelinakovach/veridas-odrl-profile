@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERIDAS ODRL Profile</title>
+<meta name="description" content="ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand.">
+<link rel="alternate" type="text/turtle" href="ontology.ttl">
+<link rel="alternate" type="application/ld+json" href="ontology.jsonld">
+<link rel="alternate" type="application/rdf+xml" href="ontology.rdf">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1f24;
+  --muted: #566170;
+  --line: #d0d7de;
+  --accent: #0b5cad;
+  --code: #f3f5f7;
+  --mark: #fff3bf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419;
+    --fg: #e4e9ee;
+    --muted: #9ba7b4;
+    --line: #2d3640;
+    --accent: #6db3f2;
+    --code: #19202a;
+    --mark: #4a3f10;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+header, nav, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 2rem; }
+header nav { padding: 0; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.25rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+p, li, dd { max-width: 48rem; }
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+code { background: var(--code); padding: 0.1em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+pre { background: var(--code); padding: 0.75rem 1rem; border-radius: 4px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.status { color: var(--muted); margin: 0 0 1rem; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 1rem; }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; overflow-wrap: anywhere; }
+dl.terms dt { font-weight: 600; margin-top: 0.75rem; }
+dl.terms dd { margin: 0.1rem 0 0 1rem; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; margin: 0 0 1rem; }
+.scroll { overflow-x: auto; margin: 0.75rem 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+section.term:target, tr:target td { background: var(--mark); }
+td:first-child code, td.op code { white-space: nowrap; }
+td.def { min-width: 16rem; }
+section.term { margin-bottom: 1.5rem; }
+.note { color: var(--muted); }
+footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 3rem; }
+@media (max-width: 40rem) {
+  dl.meta { grid-template-columns: 1fr; gap: 0; }
+  dl.meta dd { margin-bottom: 0.5rem; }
+}
+
+</style>
+</head>
+<body>
+<header>
+<h1>VERIDAS ODRL Profile</h1>
+<p class="status">Draft, version 0.1.0, last modified 15 December 2026</p>
+<dl class="meta">
+<dt>This version</dt><dd><a href="https://w3id.org/veridas/odrl-profile/0.1.0">https://w3id.org/veridas/odrl-profile/0.1.0</a></dd>
+<dt>Latest version</dt><dd><a href="https://w3id.org/veridas/odrl-profile">https://w3id.org/veridas/odrl-profile</a></dd>
+<dt>Namespace</dt><dd><code>https://w3id.org/veridas/ns#</code></dd>
+<dt>Authors</dt><dd>Anhelina Kovach</dd>
+<dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd>
+<dt>Registration</dt><dd>Registration with the W3C ODRL Community Group is pending.</dd>
+</dl>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#terminology">Terminology</a></li>
+<li><a href="#odrl">Relation to ODRL</a></li>
+<li><a href="#policy">Writing a Policy</a></li>
+<li><a href="#actions">Actions</a></li>
+<li><a href="#left-operands">Left operands</a></li>
+<li><a href="#classes">Classes</a></li>
+<li><a href="#properties">Properties</a></li>
+<li><a href="#parameters">Parameter vector</a></li>
+<li><a href="#conformance">Conformance</a></li>
+<li><a href="#examples">Examples</a></li>
+<li><a href="#downloads">Downloads</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</nav>
+</header>
+<main>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>The profile extends ODRL 2.2 for policies that oblige a party to transform a dataset by a data operation that a zero-knowledge proof can attest. A Duty exercises an Action of the profile, for instance <code>veridas:kAnonymize</code>. The refinements of the Action fix the parameters of the data operation, and one refinement names the certified program that checks the operation. A verifier reads the parameters from the refinements. A proof of an execution of the program then attests that the relation of the operation holds between the committed datasets under these parameters.</p>
+</section>
+
+<section id="terminology">
+<h2>Terminology</h2>
+<dl class="terms">
+<dt>Duty</dt>
+<dd>An ODRL Rule that obliges its assignee to exercise an Action. A Duty is either an obligation of a Policy or a pre-condition of a Permission.</dd>
+<dt>Action</dt>
+<dd>An ODRL Action. The actions of this profile name kinds of data operations, and every one of them is included in an ODRL Action.</dd>
+<dt>Refinement</dt>
+<dd>An ODRL Constraint that narrows an Action. The Action is exercised when all its refinements are satisfied. In this profile, the left operand of a refinement names a parameter of the data operation.</dd>
+<dt>Data operation</dt>
+<dd>A computation on a dataset, which a relation between the input dataset, the output dataset and the parameters defines. The outputs that satisfy the relation are the correct ones.</dd>
+<dt>Program</dt>
+<dd>A certified check of the relation of a data operation. Its digest identifies it, and the profile names it in a refinement.</dd>
+</dl>
+<p>Data operation and program are not ODRL concepts. The profile relates them to ODRL through the Action and its refinements.</p>
+</section>
+
+<section id="odrl">
+<h2>Relation to ODRL</h2>
+<p>The profile follows the ODRL Profile Best Practices [<a href="#ref-odrl-bp">ODRL-BP</a>]. It is a profile of the ODRL Core Profile, which the <a href="prof.ttl">profile description</a> declares with <code>prof:isProfileOf</code>. A Policy declares the profile with the ODRL property <code>profile</code>, whose value is the identifier of the profile. The terms of the profile are members of a SKOS Collection and of an OWL ontology that carry this identifier.</p>
+<p>Every action of the profile is included in an ODRL Action through <code>odrl:includedIn</code>, as the Information Model requires for new Actions [<a href="#ref-odrl-im">ODRL-IM</a>]. Aggregation is included in <code>odrl:anonymize</code>. Releasing one statistic per group of at least a minimum number of records removes identifying particulars for statistical purposes, which is the example that the ODRL Vocabulary gives for <code>odrl:anonymize</code> [<a href="#ref-odrl-vocab">ODRL-VOCAB</a>]. The action <code>odrl:aggregate</code> denotes the use of the Asset as part of a composite collection, hence it does not apply. Pseudonymization is not anonymization, and the profile includes it in <code>odrl:derive</code>.</p>
+<p>Every left operand admits one operator, which the profile fixes. A Duty is fulfilled when its Action is exercised and all refinements of the Action are satisfied [<a href="#ref-odrl-im">ODRL-IM</a>].</p>
+<p>The profile adopts the following terms of the ODRL Common Vocabulary. The ODRL Core Profile does not contain them.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Kind</th><th>Definition in the ODRL Vocabulary</th></tr></thead>
+<tbody>
+<tr><td><code>odrl:anonymize</code></td><td>action</td><td class="def">To anonymize all or parts of the Asset.</td></tr>
+<tr><td><code>odrl:archive</code></td><td>action</td><td class="def">To store the Asset (in a non-transient form).</td></tr>
+<tr><td><code>odrl:derive</code></td><td>action</td><td class="def">To create a new derivative Asset from this Asset and to edit or modify the derivative.</td></tr>
+<tr><td><code>odrl:distribute</code></td><td>action</td><td class="def">To supply the Asset to third-parties.</td></tr>
+<tr><td><code>odrl:output</code></td><td>property</td><td class="def">The output property specifies the Asset which is created from the output of the Action.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="policy">
+<h2>Writing a Policy</h2>
+<p>The following Policy is the first of the examples. The consumer may distribute the asset after k-anonymizing it.</p>
+<pre><code>{
+  &#34;@context&#34;: [
+    &#34;http://www.w3.org/ns/odrl.jsonld&#34;,
+    &#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;
+  ],
+  &#34;@type&#34;: &#34;Agreement&#34;,
+  &#34;uid&#34;: &#34;https://example.org/agreements/veridas/01-k-anonymization&#34;,
+  &#34;profile&#34;: &#34;https://w3id.org/veridas/odrl-profile&#34;,
+  &#34;dct:title&#34;: &#34;01-k-anonymization&#34;,
+  &#34;dct:description&#34;: &#34;The consumer may distribute the asset. Before distribution the consumer must k-anonymize it, and the attested program checks that every class over age and education holds at least 5 records.&#34;,
+  &#34;permission&#34;: [
+    {
+      &#34;@type&#34;: &#34;Permission&#34;,
+      &#34;assigner&#34;: &#34;https://example.org/parties/provider&#34;,
+      &#34;assignee&#34;: &#34;https://example.org/parties/consumer&#34;,
+      &#34;target&#34;: &#34;https://example.org/assets/adult-census&#34;,
+      &#34;action&#34;: &#34;distribute&#34;,
+      &#34;duty&#34;: [
+        {
+          &#34;@type&#34;: &#34;Duty&#34;,
+          &#34;target&#34;: &#34;https://example.org/assets/adult-census&#34;,
+          &#34;action&#34;: {
+            &#34;rdf:value&#34;: {
+              &#34;@id&#34;: &#34;veridas:kAnonymize&#34;
+            },
+            &#34;refinement&#34;: [
+              {
+                &#34;leftOperand&#34;: &#34;program&#34;,
+                &#34;operator&#34;: &#34;eq&#34;,
+                &#34;rightOperand&#34;: {
+                  &#34;@value&#34;: &#34;18d68b9d8e98b51dbf555970750c3c8d2295ed46f6b7a94a899767ff44b650e6&#34;,
+                  &#34;@type&#34;: &#34;xsd:hexBinary&#34;
+                }
+              },
+              {
+                &#34;leftOperand&#34;: &#34;retainedAttributes&#34;,
+                &#34;operator&#34;: &#34;eq&#34;,
+                &#34;rightOperand&#34;: {
+                  &#34;@list&#34;: [
+                    &#34;age&#34;,
+                    &#34;education_num&#34;,
+                    &#34;sex&#34;,
+                    &#34;occupation&#34;
+                  ]
+                }
+              },
+              {
+                &#34;leftOperand&#34;: &#34;quasiIdentifiers&#34;,
+                &#34;operator&#34;: &#34;eq&#34;,
+                &#34;rightOperand&#34;: {
+                  &#34;@list&#34;: [
+                    &#34;age&#34;,
+                    &#34;education_num&#34;
+                  ]
+                }
+              },
+              {
+                &#34;leftOperand&#34;: &#34;generalization&#34;,
+                &#34;operator&#34;: &#34;eq&#34;,
+                &#34;rightOperand&#34;: {
+                  &#34;@value&#34;: {
+                    &#34;age&#34;: [
+                      5,
+                      10,
+                      20
+                    ],
+                    &#34;education_num&#34;: [
+                      2,
+                      4,
+                      8
+                    ]
+                  },
+                  &#34;@type&#34;: &#34;@json&#34;
+                }
+              },
+              {
+                &#34;leftOperand&#34;: &#34;minClassSize&#34;,
+                &#34;operator&#34;: &#34;gteq&#34;,
+                &#34;rightOperand&#34;: 5
+              },
+              {
+                &#34;leftOperand&#34;: &#34;suppressedShare&#34;,
+                &#34;operator&#34;: &#34;lteq&#34;,
+                &#34;rightOperand&#34;: {
+                  &#34;@value&#34;: &#34;0.02&#34;,
+                  &#34;@type&#34;: &#34;xsd:decimal&#34;
+                }
+              }
+            ]
+          },
+          &#34;output&#34;: &#34;https://example.org/assets/adult-census-k-anonymized&#34;
+        }
+      ]
+    }
+  ]
+}</code></pre>
+<ul>
+<li>The property <code>profile</code> declares the profile.</li>
+<li>The Duty of the Permission is a pre-condition. The consumer must exercise <code>veridas:kAnonymize</code> on the target before distributing it, and <code>output</code> names the Asset that the operation creates.</li>
+<li>The Action is the value of <code>rdf:value</code>, and its <code>refinement</code> array holds the refinements.</li>
+<li>The refinement on <code>program</code> names the certified program by its digest, under which the Data App Store publishes it.</li>
+<li>The other refinements fix the parameters of the data operation. Their order in the array does not matter.</li>
+</ul>
+<p>Every right operand is a literal or a list of literals. A structured parameter, such as the hierarchy, is a JSON literal with the members that its left operand defines. Connectors that store the lexical form of a right operand, as the Eclipse Dataspace Connector does, keep the parameters of the Duty through negotiation.</p>
+<p>A Duty may also be an obligation of the Policy. An obligation names the obligated party as its assignee. The <a href="#examples">examples</a> show both placements.</p>
+<p>The examples are in atomic form, in which every rule carries its own parties and target. A Policy in compact form is valid when its expansion, as the Information Model defines it, is valid [<a href="#ref-odrl-im">ODRL-IM</a>].</p>
+</section>
+
+<section id="actions">
+<h2>Actions</h2>
+<p>An action names a kind of data operation. Its table lists the parameter slots of the action. The position of a slot orders the parameters of the action. Position 1 holds the program, which is not part of the parameter vector. A required slot needs a refinement, and an optional slot may have none.</p>
+<section class="term" id="kAnonymize">
+<h3><code>veridas:kAnonymize</code></h3>
+<p>To anonymize a dataset Asset into a derivative dataset that is k-anonymous over a set of quasi-identifiers, by projection onto retained attributes, generalization of the quasi-identifiers along a hierarchy, and suppression of a bounded share of records.</p>
+<p>Included in <code>odrl:anonymize</code>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="op"><a href="#program"><code>veridas:program</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+<tr><td>2</td><td class="op"><a href="#retainedAttributes"><code>veridas:retainedAttributes</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td><td>required</td></tr>
+<tr><td>3</td><td class="op"><a href="#quasiIdentifiers"><code>veridas:quasiIdentifiers</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td><td>required</td></tr>
+<tr><td>4</td><td class="op"><a href="#generalization"><code>veridas:generalization</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>rdf:JSON</code></td><td>required</td></tr>
+<tr><td>5</td><td class="op"><a href="#minClassSize"><code>veridas:minClassSize</code></a></td><td class="op"><code>odrl:gteq</code></td><td class="op"><code>xsd:integer</code></td><td>required</td></tr>
+<tr><td>6</td><td class="op"><a href="#suppressedShare"><code>veridas:suppressedShare</code></a></td><td class="op"><code>odrl:lteq</code></td><td class="op"><code>xsd:decimal</code></td><td>required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="term" id="aggregateStatistics">
+<h3><code>veridas:aggregateStatistics</code></h3>
+<p>To anonymize a dataset Asset by releasing, in increasing order of the group key, the key, the number of records and one statistic of every group of records in scope that holds at least a minimum number of records. The statistic is a count, a sum or a mean. It differs from odrl:aggregate, which uses the Asset as part of a composite collection.</p>
+<p>Included in <code>odrl:anonymize</code>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="op"><a href="#program"><code>veridas:program</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+<tr><td>2</td><td class="op"><a href="#recordScope"><code>veridas:recordScope</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>rdf:JSON</code></td><td>optional</td></tr>
+<tr><td>3</td><td class="op"><a href="#groupKey"><code>veridas:groupKey</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op">ordered list of <code>xsd:string</code></td><td>required</td></tr>
+<tr><td>4</td><td class="op"><a href="#fold"><code>veridas:fold</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td><td>required</td></tr>
+<tr><td>5</td><td class="op"><a href="#foldAttribute"><code>veridas:foldAttribute</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td><td>optional</td></tr>
+<tr><td>6</td><td class="op"><a href="#minGroupSize"><code>veridas:minGroupSize</code></a></td><td class="op"><code>odrl:gteq</code></td><td class="op"><code>xsd:integer</code></td><td>required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="term" id="minimize">
+<h3><code>veridas:minimize</code></h3>
+<p>To derive from a dataset Asset the dataset that keeps, of every record, the values of a given set of attributes.</p>
+<p>Included in <code>odrl:derive</code>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="op"><a href="#program"><code>veridas:program</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+<tr><td>2</td><td class="op"><a href="#retainedAttributes"><code>veridas:retainedAttributes</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td><td>required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="term" id="pseudonymize">
+<h3><code>veridas:pseudonymize</code></h3>
+<p>To derive from a dataset Asset a dataset in which the non-null values of one attribute are replaced by keyed hashes under a secret key that a commitment fixes. Pseudonymization is not anonymization, hence the action is included in odrl:derive.</p>
+<p>Included in <code>odrl:derive</code>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="op"><a href="#program"><code>veridas:program</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+<tr><td>2</td><td class="op"><a href="#pseudonymizedAttribute"><code>veridas:pseudonymizedAttribute</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td><td>required</td></tr>
+<tr><td>3</td><td class="op"><a href="#keyCommitment"><code>veridas:keyCommitment</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="term" id="assertQuality">
+<h3><code>veridas:assertQuality</code></h3>
+<p>To check that a dataset Asset satisfies data quality conditions, namely the presence of required attributes, value ranges and conformity to a schema. The action creates no Asset.</p>
+<p>Included in <code>odrl:use</code>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="op"><a href="#program"><code>veridas:program</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+<tr><td>2</td><td class="op"><a href="#requiredAttributes"><code>veridas:requiredAttributes</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td><td>required</td></tr>
+<tr><td>3</td><td class="op"><a href="#valueRanges"><code>veridas:valueRanges</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>rdf:JSON</code></td><td>optional</td></tr>
+<tr><td>4</td><td class="op"><a href="#schemaDigest"><code>veridas:schemaDigest</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="term" id="enforceRetention">
+<h3><code>veridas:enforceRetention</code></h3>
+<p>To derive from a dataset Asset the dataset that keeps the records whose timestamp attribute is not earlier than a cutoff.</p>
+<p>Included in <code>odrl:derive</code>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="op"><a href="#program"><code>veridas:program</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td><td>required</td></tr>
+<tr><td>2</td><td class="op"><a href="#timestampAttribute"><code>veridas:timestampAttribute</code></a></td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td><td>required</td></tr>
+<tr><td>3</td><td class="op"><a href="#earliestTimestamp"><code>veridas:earliestTimestamp</code></a></td><td class="op"><code>odrl:gteq</code></td><td class="op"><code>xsd:dateTime</code></td><td>required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+<section id="left-operands">
+<h2>Left operands</h2>
+<p>A left operand names a parameter of a data operation. The operator is the one that a refinement on the left operand uses. The tables of the <a href="#actions">actions</a> give the position of every left operand.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Definition</th><th>Operator</th><th>Right operand</th></tr></thead>
+<tbody>
+<tr id="program"><td><code>veridas:program</code></td><td class="def">The certified program that checks the data operation. The right operand is its digest, which identifies it in the Data App Store: an element of the scalar field of the proof system as 32 bytes, most significant first.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td></tr>
+<tr id="retainedAttributes"><td><code>veridas:retainedAttributes</code></td><td class="def">The set of attribute names that the records of the output dataset carry. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant.</td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td></tr>
+<tr id="quasiIdentifiers"><td><code>veridas:quasiIdentifiers</code></td><td class="def">The set of attribute names, one to three of the retained attributes, over which the classes of the output dataset are formed. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant.</td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td></tr>
+<tr id="generalization"><td><code>veridas:generalization</code></td><td class="def">The hierarchy along which the values of the quasi-identifiers are generalized. The right operand is a JSON object that maps every quasi-identifier to the rounding widths of its levels, one to three positive integers. Level l replaces a value v by v rounded down to a multiple of the l-th width, and a value may also be suppressed to null.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>rdf:JSON</code></td></tr>
+<tr id="minClassSize"><td><code>veridas:minClassSize</code></td><td class="def">The smallest number of records in a class of the output dataset, where a class holds the records with equal values of the quasi-identifiers. The right operand is an integer of at least 2.</td><td class="op"><code>odrl:gteq</code></td><td class="op"><code>xsd:integer</code></td></tr>
+<tr id="suppressedShare"><td><code>veridas:suppressedShare</code></td><td class="def">The share of the records of the input dataset that are absent from the output dataset. The right operand is a decimal from 0 to 1, with 1 excluded, and at most six digits after the point.</td><td class="op"><code>odrl:lteq</code></td><td class="op"><code>xsd:decimal</code></td></tr>
+<tr id="recordScope"><td><code>veridas:recordScope</code></td><td class="def">The predicate that selects the records which enter the operation. The right operand is a JSON array of one or two clauses, and a record is in scope when it satisfies all of them. A clause is an object with the members attribute, an attribute name, operator, one of eq, gteq and lteq, and value, a non-negative integer. Absence of the refinement selects all records.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>rdf:JSON</code></td></tr>
+<tr id="groupKey"><td><code>veridas:groupKey</code></td><td class="def">The list of one to four attribute names whose values form the key of a group. The order is significant: the key compares the last attribute first, and the output lists the groups in increasing order of the key.</td><td class="op"><code>odrl:eq</code></td><td class="op">ordered list of <code>xsd:string</code></td></tr>
+<tr id="fold"><td><code>veridas:fold</code></td><td class="def">The statistic that the operation computes per group: count, the number of records, sum, the sum of the values of the fold attribute, or mean, that sum divided by the number of records and rounded down.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td></tr>
+<tr id="foldAttribute"><td><code>veridas:foldAttribute</code></td><td class="def">The attribute name whose values the sum or mean statistic folds. The refinement is absent for the count statistic.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td></tr>
+<tr id="minGroupSize"><td><code>veridas:minGroupSize</code></td><td class="def">The smallest number of records of a group that the output dataset releases. The right operand is an integer of at least 2.</td><td class="op"><code>odrl:gteq</code></td><td class="op"><code>xsd:integer</code></td></tr>
+<tr id="pseudonymizedAttribute"><td><code>veridas:pseudonymizedAttribute</code></td><td class="def">The name of the attribute whose values the operation replaces by keyed hashes.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td></tr>
+<tr id="keyCommitment"><td><code>veridas:keyCommitment</code></td><td class="def">The commitment to the secret key of the keyed hash, a field element as 32 bytes, most significant first.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td></tr>
+<tr id="requiredAttributes"><td><code>veridas:requiredAttributes</code></td><td class="def">The set of attribute names that every record of the Asset carries with a non-null value. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant.</td><td class="op"><code>odrl:eq</code></td><td class="op">set of <code>xsd:string</code></td></tr>
+<tr id="valueRanges"><td><code>veridas:valueRanges</code></td><td class="def">The closed intervals within which the values of the listed attributes lie in every record. The right operand is a JSON array of one to four objects with the members attribute, an attribute name, and min and max, non-negative integers. A null value counts as 0.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>rdf:JSON</code></td></tr>
+<tr id="schemaDigest"><td><code>veridas:schemaDigest</code></td><td class="def">The digest of the schema that the Asset conforms to, a field element as 32 bytes, most significant first.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:hexBinary</code></td></tr>
+<tr id="timestampAttribute"><td><code>veridas:timestampAttribute</code></td><td class="def">The name of the attribute that carries the time of a record, in seconds since 1970-01-01T00:00:00Z.</td><td class="op"><code>odrl:eq</code></td><td class="op"><code>xsd:string</code></td></tr>
+<tr id="earliestTimestamp"><td><code>veridas:earliestTimestamp</code></td><td class="def">The earliest time that a record of the output dataset carries. The right operand is the cutoff, an instant in UTC with whole seconds, from 1970-01-01T00:00:00Z to 2106-02-07T06:28:15Z.</td><td class="op"><code>odrl:gteq</code></td><td class="op"><code>xsd:dateTime</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="classes">
+<h2>Classes</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+<tr id="ParameterSlot"><td><code>veridas:ParameterSlot</code></td><td class="def">A parameter of an action. It names the left operand of the refinement that fixes the parameter, the position of the parameter among the parameters of the action, and whether the refinement may be absent.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="properties">
+<h2>Properties</h2>
+<p>The properties describe the parameter slots of the actions and annotate the left operands.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Kind</th><th>Domain</th><th>Range</th><th>Definition</th></tr></thead>
+<tbody>
+<tr id="admittedOperator"><td><code>veridas:admittedOperator</code></td><td>object</td><td><code>odrl:LeftOperand</code></td><td><code>odrl:Operator</code></td><td class="def">The one operator that a constraint on the left operand may use.</td></tr>
+<tr id="listValued"><td><code>veridas:listValued</code></td><td>datatype</td><td><code>odrl:LeftOperand</code></td><td><code>xsd:boolean</code></td><td class="def">True when the right operand is a list.</td></tr>
+<tr id="orderSignificant"><td><code>veridas:orderSignificant</code></td><td>datatype</td><td><code>odrl:LeftOperand</code></td><td><code>xsd:boolean</code></td><td class="def">True when the order of a list-valued right operand is significant. The property is absent for a right operand that denotes a set.</td></tr>
+<tr id="parameterSlot"><td><code>veridas:parameterSlot</code></td><td>object</td><td><code>odrl:Action</code></td><td><a href="#ParameterSlot"><code>veridas:ParameterSlot</code></a></td><td class="def">Relates an action of the profile to one of its parameter slots.</td></tr>
+<tr id="rightOperandDatatype"><td><code>veridas:rightOperandDatatype</code></td><td>annotation</td><td></td><td></td><td class="def">The datatype of the right operand, or of its elements for a list. The value is the IRI of the datatype.</td></tr>
+<tr id="slotOperand"><td><code>veridas:slotOperand</code></td><td>object</td><td><a href="#ParameterSlot"><code>veridas:ParameterSlot</code></a></td><td><code>odrl:LeftOperand</code></td><td class="def">The left operand of the refinement that fixes the parameter of a slot.</td></tr>
+<tr id="slotOptional"><td><code>veridas:slotOptional</code></td><td>datatype</td><td><a href="#ParameterSlot"><code>veridas:ParameterSlot</code></a></td><td><code>xsd:boolean</code></td><td class="def">True when the refinement of the slot may be absent. The property is absent for a required slot.</td></tr>
+<tr id="slotPosition"><td><code>veridas:slotPosition</code></td><td>datatype</td><td><a href="#ParameterSlot"><code>veridas:ParameterSlot</code></a></td><td><code>xsd:integer</code></td><td class="def">The position of a slot among the parameters of an action, counted from 1. The program occupies position 1 and is not part of the parameter vector. The other positions order the entries of the vector.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="parameters">
+<h2>Parameter vector</h2>
+<p>A verifier derives the parameter vector of a Duty from the refinements of its Action. The program is not part of the vector.</p>
+<ol>
+<li>Order the slots of the Action by position. Position 1 holds <code>veridas:program</code>, whose right operand identifies the program. A verifier reports it next to the vector.</li>
+<li>For every other slot in this order, the vector holds the right operand of the refinement on the left operand of the slot. It holds the empty value when the slot is optional and the refinement is absent.</li>
+<li>A list whose order is significant keeps its order, and a list that denotes a set is sorted. Integers and decimals are compared by value, hexadecimal strings in lower case, and JSON literals as JSON values.</li>
+</ol>
+<p>The order of the refinements in a Policy and the serialization of the Policy do not change the vector. The function <code>extract_theta</code> of the repository implements these rules.</p>
+</section>
+
+<section id="conformance">
+<h2>Conformance</h2>
+<p>A Policy conforms to the profile when it conforms to the ODRL Information Model, declares the profile, and satisfies the following conditions. The SHACL shapes of the profile check them on the atomic form of the Policy, so that a compact Policy is expanded first.</p>
+<ul>
+<li>A rule has one action.</li>
+<li>The refinements of an action of the profile use the left operands of its slots, at most once, and all required slots are refined.</li>
+<li>A refinement uses the operator that its left operand admits. Its right operand has the datatype and the list form that the left operand declares, and a list repeats no element.</li>
+<li>The right operands of <code>veridas:minClassSize</code> and <code>veridas:minGroupSize</code> are integers of at least 2, and that of <code>veridas:suppressedShare</code> is a decimal from 0 to 1, with 1 excluded. The digests of <code>veridas:program</code>, <code>veridas:keyCommitment</code> and <code>veridas:schemaDigest</code> have 32 bytes. The fold is <code>count</code>, <code>sum</code> or <code>mean</code>, and the cutoff of <code>veridas:earliestTimestamp</code> is an instant in UTC with whole seconds.</li>
+<li>For <code>veridas:kAnonymize</code>, the quasi-identifiers are retained attributes.</li>
+<li>For <code>veridas:aggregateStatistics</code>, the fold attribute is present when the fold is <code>sum</code> or <code>mean</code>, and absent when it is <code>count</code>.</li>
+<li>An obligation names its assignee.</li>
+</ul>
+<p>SHACL does not reach into a JSON literal. The validator of the repository checks that the hierarchy gives one to three positive widths for exactly the quasi-identifiers, that the scope has one or two clauses of an attribute, an operator among <code>eq</code>, <code>gteq</code> and <code>lteq</code>, and a value, that the ranges are one to four, each with <code>min</code> at most <code>max</code>, and that there are at most three quasi-identifiers and four attributes in the group key. Values below 2<sup>32</sup> are admitted.</p>
+<p>The conformance of the Policy to the ODRL Information Model is checked with the SHACL shapes that the repository <a href="https://github.com/w3c/poe">w3c/poe</a> publishes. The repository of the profile holds 23 Policies that violate the profile, with the message that the checker reports.</p>
+</section>
+
+<section id="examples">
+<h2>Examples</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Policy</th><th>Action</th><th>Duty</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><a href="examples/01-k-anonymization.jsonld">01-k-anonymization.jsonld</a></td><td><a href="#kAnonymize"><code>veridas:kAnonymize</code></a></td><td>Pre-condition of a Permission</td><td class="def">The consumer may distribute the asset. Before distribution the consumer must k-anonymize it, and the attested program checks that every class over age and education holds at least 5 records.</td></tr>
+<tr><td><a href="examples/02-aggregation.jsonld">02-aggregation.jsonld</a></td><td><a href="#aggregateStatistics"><code>veridas:aggregateStatistics</code></a></td><td>Obligation of the Policy</td><td class="def">The provider must release the mean of the weekly hours per occupation over the records collected from 2025-06-15T15:06:40Z, restricted to occupations with at least 3 records. The consumer may use the released statistics.</td></tr>
+<tr><td><a href="examples/03-minimization.jsonld">03-minimization.jsonld</a></td><td><a href="#minimize"><code>veridas:minimize</code></a></td><td>Pre-condition of a Permission</td><td class="def">The consumer may use the asset. Before use the consumer must reduce it to the attributes age, sex and occupation.</td></tr>
+<tr><td><a href="examples/04-pseudonymization.jsonld">04-pseudonymization.jsonld</a></td><td><a href="#pseudonymize"><code>veridas:pseudonymize</code></a></td><td>Pre-condition of a Permission</td><td class="def">The consumer may use the asset. Before use the consumer must replace the identifier attribute by keyed hashes under a key that the commitment fixes.</td></tr>
+<tr><td><a href="examples/05-quality-assertion.jsonld">05-quality-assertion.jsonld</a></td><td><a href="#assertQuality"><code>veridas:assertQuality</code></a></td><td>Obligation of the Policy</td><td class="def">The provider must assert the quality of the asset that it delivers, namely the presence of three attributes, bounds on two values and conformity to a schema. The consumer may use the asset.</td></tr>
+<tr><td><a href="examples/06-retention-filter.jsonld">06-retention-filter.jsonld</a></td><td><a href="#enforceRetention"><code>veridas:enforceRetention</code></a></td><td>Pre-condition of a Permission</td><td class="def">The consumer may archive the asset. Before archiving the consumer must drop the records collected before 2025-06-15T15:06:40Z.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="downloads">
+<h2>Downloads</h2>
+<p>The persistent identifiers below resolve to the files of this site.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Resource</th><th>Format</th><th>Persistent identifier</th></tr></thead>
+<tbody>
+<tr><td>Vocabulary</td><td>Turtle</td><td><a href="ontology.ttl">https://w3id.org/veridas/odrl-profile/ontology.ttl</a></td></tr>
+<tr><td>Vocabulary</td><td>JSON-LD</td><td><a href="ontology.jsonld">https://w3id.org/veridas/odrl-profile/ontology.jsonld</a></td></tr>
+<tr><td>Vocabulary</td><td>RDF/XML</td><td><a href="ontology.rdf">https://w3id.org/veridas/odrl-profile/ontology.rdf</a></td></tr>
+<tr><td>JSON-LD context</td><td>JSON-LD</td><td><a href="context.jsonld">https://w3id.org/veridas/odrl-profile/context.jsonld</a></td></tr>
+<tr><td>SHACL shapes</td><td>Turtle</td><td><a href="shapes.ttl">https://w3id.org/veridas/odrl-profile/shapes.ttl</a></td></tr>
+<tr><td>Profiles Vocabulary description</td><td>Turtle</td><td><a href="prof.ttl">https://w3id.org/veridas/odrl-profile/prof.ttl</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="references">
+<h2>References</h2>
+<dl class="terms">
+<dt id="ref-odrl-im">[ODRL-IM]</dt><dd>ODRL Information Model 2.2. W3C Recommendation, 15 February 2018. <a href="https://www.w3.org/TR/odrl-model/">https://www.w3.org/TR/odrl-model/</a></dd>
+<dt id="ref-odrl-vocab">[ODRL-VOCAB]</dt><dd>ODRL Vocabulary and Expression 2.2. W3C Recommendation, 15 February 2018. <a href="https://www.w3.org/TR/odrl-vocab/">https://www.w3.org/TR/odrl-vocab/</a></dd>
+<dt id="ref-odrl-bp">[ODRL-BP]</dt><dd>ODRL V2.2 Profile Best Practices. W3C ODRL Community Group. <a href="https://w3c.github.io/odrl/profile-bp/">https://w3c.github.io/odrl/profile-bp/</a></dd>
+<dt id="ref-prof">[PROF]</dt><dd>The Profiles Vocabulary. W3C. <a href="https://www.w3.org/TR/dx-prof/">https://www.w3.org/TR/dx-prof/</a></dd>
+<dt id="ref-shacl">[SHACL]</dt><dd>Shapes Constraint Language (SHACL). W3C Recommendation. <a href="https://www.w3.org/TR/shacl/">https://www.w3.org/TR/shacl/</a></dd>
+<dt id="ref-skos">[SKOS]</dt><dd>SKOS Simple Knowledge Organization System Reference. W3C Recommendation. <a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a></dd>
+</dl>
+</section>
+
+</main>
+<footer>
+<p>Generated from the sources of the profile by <code>tools/build_site.py</code>.</p>
+</footer>
+</body>
+</html>

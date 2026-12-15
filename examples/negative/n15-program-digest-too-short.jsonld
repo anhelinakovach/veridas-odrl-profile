@@ -1,0 +1,53 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/veridas/odrl-profile/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "https://example.org/agreements/veridas/03-minimization",
+  "profile": "https://w3id.org/veridas/odrl-profile",
+  "dct:title": "03-minimization",
+  "dct:description": "The consumer may use the asset. Before use the consumer must reduce it to the attributes age, sex and occupation.",
+  "permission": [
+    {
+      "@type": "Permission",
+      "assigner": "https://example.org/parties/provider",
+      "assignee": "https://example.org/parties/consumer",
+      "target": "https://example.org/assets/adult-census",
+      "action": "use",
+      "duty": [
+        {
+          "@type": "Duty",
+          "target": "https://example.org/assets/adult-census",
+          "action": {
+            "rdf:value": {
+              "@id": "veridas:minimize"
+            },
+            "refinement": [
+              {
+                "leftOperand": "program",
+                "operator": "eq",
+                "rightOperand": {
+                  "@value": "4670eb8dab37c2bdae8ea36a6dc0c3c622ddf47319acf3922aca60c6530e1a",
+                  "@type": "xsd:hexBinary"
+                }
+              },
+              {
+                "leftOperand": "retainedAttributes",
+                "operator": "eq",
+                "rightOperand": {
+                  "@list": [
+                    "age",
+                    "sex",
+                    "occupation"
+                  ]
+                }
+              }
+            ]
+          },
+          "output": "https://example.org/assets/adult-census-minimized"
+        }
+      ]
+    }
+  ]
+}

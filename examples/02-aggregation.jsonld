@@ -1,0 +1,82 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/veridas/odrl-profile/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "https://example.org/agreements/veridas/02-aggregation",
+  "profile": "https://w3id.org/veridas/odrl-profile",
+  "dct:title": "02-aggregation",
+  "dct:description": "The provider must release the mean of the weekly hours per occupation over the records collected from 2025-06-15T15:06:40Z, restricted to occupations with at least 3 records. The consumer may use the released statistics.",
+  "obligation": [
+    {
+      "assigner": "https://example.org/parties/consumer",
+      "assignee": "https://example.org/parties/provider",
+      "@type": "Duty",
+      "target": "https://example.org/assets/adult-census",
+      "action": {
+        "rdf:value": {
+          "@id": "veridas:aggregateStatistics"
+        },
+        "refinement": [
+          {
+            "leftOperand": "program",
+            "operator": "eq",
+            "rightOperand": {
+              "@value": "2eb43ea4e06dbc66bf2eecbb745d0fc7dcd873c138de6280cc4cc6f7a0affc6d",
+              "@type": "xsd:hexBinary"
+            }
+          },
+          {
+            "leftOperand": "recordScope",
+            "operator": "eq",
+            "rightOperand": {
+              "@value": [
+                {
+                  "attribute": "collected",
+                  "operator": "gteq",
+                  "value": 1750000000
+                }
+              ],
+              "@type": "@json"
+            }
+          },
+          {
+            "leftOperand": "groupKey",
+            "operator": "eq",
+            "rightOperand": {
+              "@list": [
+                "occupation"
+              ]
+            }
+          },
+          {
+            "leftOperand": "fold",
+            "operator": "eq",
+            "rightOperand": "mean"
+          },
+          {
+            "leftOperand": "foldAttribute",
+            "operator": "eq",
+            "rightOperand": "hours_per_week"
+          },
+          {
+            "leftOperand": "minGroupSize",
+            "operator": "gteq",
+            "rightOperand": 3
+          }
+        ]
+      },
+      "output": "https://example.org/assets/adult-census-mean-hours-by-occupation"
+    }
+  ],
+  "permission": [
+    {
+      "@type": "Permission",
+      "assigner": "https://example.org/parties/provider",
+      "assignee": "https://example.org/parties/consumer",
+      "target": "https://example.org/assets/adult-census-mean-hours-by-occupation",
+      "action": "use"
+    }
+  ]
+}

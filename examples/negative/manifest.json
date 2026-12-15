@@ -1,0 +1,117 @@
+[
+  {
+    "file": "n01-missing-program.jsonld",
+    "expect": "missing refinement for",
+    "checker": "profile"
+  },
+  {
+    "file": "n02-wrong-operator.jsonld",
+    "expect": "is not the admitted operator",
+    "checker": "profile"
+  },
+  {
+    "file": "n03-duplicate-refinement.jsonld",
+    "expect": "refined more than once",
+    "checker": "profile"
+  },
+  {
+    "file": "n04-foreign-refinement.jsonld",
+    "expect": "outside the parameters",
+    "checker": "profile"
+  },
+  {
+    "file": "n05-class-size-one.jsonld",
+    "expect": "outside its admitted range",
+    "checker": "profile"
+  },
+  {
+    "file": "n06-profile-not-declared.jsonld",
+    "expect": "must declare the VERIDAS profile",
+    "checker": "profile"
+  },
+  {
+    "file": "n07-quasi-identifier-not-retained.jsonld",
+    "expect": "is not a retained attribute",
+    "checker": "profile"
+  },
+  {
+    "file": "n08-mean-without-attribute.jsonld",
+    "expect": "require a fold attribute",
+    "checker": "profile"
+  },
+  {
+    "file": "n09-wrong-datatype.jsonld",
+    "expect": "wrong datatype",
+    "checker": "profile"
+  },
+  {
+    "file": "n10-obligation-without-assignee.jsonld",
+    "expect": "must name its assignee",
+    "checker": "profile"
+  },
+  {
+    "file": "n11-action-without-refinement.jsonld",
+    "expect": "missing refinement for",
+    "checker": "profile"
+  },
+  {
+    "file": "n12-program-as-iri.jsonld",
+    "expect": "wrong datatype",
+    "checker": "profile"
+  },
+  {
+    "file": "n15-program-digest-too-short.jsonld",
+    "expect": "outside its admitted range",
+    "checker": "profile"
+  },
+  {
+    "file": "n16-program-digest-wrong-datatype.jsonld",
+    "expect": "wrong datatype",
+    "checker": "profile"
+  },
+  {
+    "file": "n17-repeated-attribute.jsonld",
+    "expect": "repeats",
+    "checker": "profile"
+  },
+  {
+    "file": "n18-set-under-is-all-of.jsonld",
+    "expect": "is not the admitted operator",
+    "checker": "profile"
+  },
+  {
+    "file": "n19-unknown-fold.jsonld",
+    "expect": "outside its admitted range",
+    "checker": "profile"
+  },
+  {
+    "file": "n20-cutoff-with-offset.jsonld",
+    "expect": "outside its admitted range",
+    "checker": "profile"
+  },
+  {
+    "file": "n21-hierarchy-without-a-quasi-identifier.jsonld",
+    "expect": "exactly the quasi-identifiers",
+    "checker": "json"
+  },
+  {
+    "file": "n22-scope-with-another-operator.jsonld",
+    "expect": "a clause of recordScope",
+    "checker": "json"
+  },
+  {
+    "file": "n23-empty-range.jsonld",
+    "expect": "a range of valueRanges",
+    "checker": "json"
+  },
+  {
+    "file": "n13-two-obligated-parties.jsonld",
+    "expect": "More than 1 values",
+    "checker": "odrl"
+  },
+  {
+    "file": "n14-permission-without-target.jsonld",
+    "expect": "Less than 1 values",
+    "checker": "odrl"
+  }
+]

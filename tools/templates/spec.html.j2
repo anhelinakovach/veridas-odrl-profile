@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ meta.title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="alternate" type="text/turtle" href="ontology.ttl">
+<link rel="alternate" type="application/ld+json" href="ontology.jsonld">
+<link rel="alternate" type="application/rdf+xml" href="ontology.rdf">
+<style>
+{{ css|safe }}
+</style>
+</head>
+<body>
+{% macro ref(r) %}{% if r.href %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% else %}<code>{{ r.text }}</code>{% endif %}{% endmacro %}
+<header>
+<h1>{{ meta.title }}</h1>
+<p class="status">{{ meta.status }}, version {{ meta.version }}, last modified {{ meta.modified_text }}</p>
+<dl class="meta">
+<dt>This version</dt><dd><a href="{{ persistent }}{{ meta.version }}">{{ persistent }}{{ meta.version }}</a></dd>
+<dt>Latest version</dt><dd><a href="{{ meta.identifier }}">{{ meta.identifier }}</a></dd>
+<dt>Namespace</dt><dd><code>{{ namespace }}</code></dd>
+<dt>Authors</dt><dd>{{ meta.creator }}</dd>
+<dt>License</dt><dd><a href="{{ meta.license }}">{{ meta.license_label }}</a></dd>
+<dt>Registration</dt><dd>{% if meta.registration == "registered" %}Registered with the W3C ODRL Community Group.{% else %}Registration with the W3C ODRL Community Group is pending.{% endif %}</dd>
+</dl>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#terminology">Terminology</a></li>
+<li><a href="#odrl">Relation to ODRL</a></li>
+<li><a href="#policy">Writing a Policy</a></li>
+<li><a href="#actions">Actions</a></li>
+<li><a href="#left-operands">Left operands</a></li>
+<li><a href="#classes">Classes</a></li>
+<li><a href="#properties">Properties</a></li>
+<li><a href="#parameters">Parameter vector</a></li>
+<li><a href="#conformance">Conformance</a></li>
+<li><a href="#examples">Examples</a></li>
+<li><a href="#downloads">Downloads</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</nav>
+</header>
+<main>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>The profile extends ODRL 2.2 for policies that oblige a party to transform a dataset by a data operation that a zero-knowledge proof can attest. A Duty exercises an Action of the profile, for instance <code>veridas:kAnonymize</code>. The refinements of the Action fix the parameters of the data operation, and one refinement names the certified program that checks the operation. A verifier reads the parameters from the refinements. A proof of an execution of the program then attests that the relation of the operation holds between the committed datasets under these parameters.</p>
+</section>
+
+<section id="terminology">
+<h2>Terminology</h2>
+<dl class="terms">
+<dt>Duty</dt>
+<dd>An ODRL Rule that obliges its assignee to exercise an Action. A Duty is either an obligation of a Policy or a pre-condition of a Permission.</dd>
+<dt>Action</dt>
+<dd>An ODRL Action. The actions of this profile name kinds of data operations, and every one of them is included in an ODRL Action.</dd>
+<dt>Refinement</dt>
+<dd>An ODRL Constraint that narrows an Action. The Action is exercised when all its refinements are satisfied. In this profile, the left operand of a refinement names a parameter of the data operation.</dd>
+<dt>Data operation</dt>
+<dd>A computation on a dataset, which a relation between the input dataset, the output dataset and the parameters defines. The outputs that satisfy the relation are the correct ones.</dd>
+<dt>Program</dt>
+<dd>A certified check of the relation of a data operation. Its digest identifies it, and the profile names it in a refinement.</dd>
+</dl>
+<p>Data operation and program are not ODRL concepts. The profile relates them to ODRL through the Action and its refinements.</p>
+</section>
+
+<section id="odrl">
+<h2>Relation to ODRL</h2>
+<p>The profile follows the ODRL Profile Best Practices [<a href="#ref-odrl-bp">ODRL-BP</a>]. It is a profile of the ODRL Core Profile, which the <a href="prof.ttl">profile description</a> declares with <code>prof:isProfileOf</code>. A Policy declares the profile with the ODRL property <code>profile</code>, whose value is the identifier of the profile. The terms of the profile are members of a SKOS Collection and of an OWL ontology that carry this identifier.</p>
+<p>Every action of the profile is included in an ODRL Action through <code>odrl:includedIn</code>, as the Information Model requires for new Actions [<a href="#ref-odrl-im">ODRL-IM</a>]. Aggregation is included in <code>odrl:anonymize</code>. Releasing one statistic per group of at least a minimum number of records removes identifying particulars for statistical purposes, which is the example that the ODRL Vocabulary gives for <code>odrl:anonymize</code> [<a href="#ref-odrl-vocab">ODRL-VOCAB</a>]. The action <code>odrl:aggregate</code> denotes the use of the Asset as part of a composite collection, hence it does not apply. Pseudonymization is not anonymization, and the profile includes it in <code>odrl:derive</code>.</p>
+<p>Every left operand admits one operator, which the profile fixes. A Duty is fulfilled when its Action is exercised and all refinements of the Action are satisfied [<a href="#ref-odrl-im">ODRL-IM</a>].</p>
+<p>The profile adopts the following terms of the ODRL Common Vocabulary. The ODRL Core Profile does not contain them.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Kind</th><th>Definition in the ODRL Vocabulary</th></tr></thead>
+<tbody>
+{% for t in model.adopted %}
+<tr><td><code>{{ t.name }}</code></td><td>{{ t.kind }}</td><td class="def">{{ t.definition }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="policy">
+<h2>Writing a Policy</h2>
+<p>The following Policy is the first of the examples. The consumer may distribute the asset after k-anonymizing it.</p>
+<pre><code>{{ first.source }}</code></pre>
+<ul>
+<li>The property <code>profile</code> declares the profile.</li>
+<li>The Duty of the Permission is a pre-condition. The consumer must exercise <code>veridas:kAnonymize</code> on the target before distributing it, and <code>output</code> names the Asset that the operation creates.</li>
+<li>The Action is the value of <code>rdf:value</code>, and its <code>refinement</code> array holds the refinements.</li>
+<li>The refinement on <code>program</code> names the certified program by its digest, under which the Data App Store publishes it.</li>
+<li>The other refinements fix the parameters of the data operation. Their order in the array does not matter.</li>
+</ul>
+<p>Every right operand is a literal or a list of literals. A structured parameter, such as the hierarchy, is a JSON literal with the members that its left operand defines. Connectors that store the lexical form of a right operand, as the Eclipse Dataspace Connector does, keep the parameters of the Duty through negotiation.</p>
+<p>A Duty may also be an obligation of the Policy. An obligation names the obligated party as its assignee. The <a href="#examples">examples</a> show both placements.</p>
+<p>The examples are in atomic form, in which every rule carries its own parties and target. A Policy in compact form is valid when its expansion, as the Information Model defines it, is valid [<a href="#ref-odrl-im">ODRL-IM</a>].</p>
+</section>
+
+<section id="actions">
+<h2>Actions</h2>
+<p>An action names a kind of data operation. Its table lists the parameter slots of the action. The position of a slot orders the parameters of the action. Position 1 holds the program, which is not part of the parameter vector. A required slot needs a refinement, and an optional slot may have none.</p>
+{% for a in model.actions %}
+<section class="term" id="{{ a.name }}">
+<h3><code>veridas:{{ a.name }}</code></h3>
+<p>{{ a.definition }}</p>
+<p>Included in {{ ref(a.included_in) }}.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Position</th><th>Left operand</th><th>Operator</th><th>Right operand</th><th>Slot</th></tr></thead>
+<tbody>
+{% for s in a.slots %}
+<tr><td>{{ s.position }}</td><td class="op">{{ ref({"text": "veridas:" ~ s.operand.name, "href": "#" ~ s.operand.name}) }}</td><td class="op"><code>{{ s.operand.operator }}</code></td><td class="op">{% if s.operand.is_list %}{% if s.operand.ordered %}ordered list of {% else %}set of {% endif %}{% endif %}{{ ref(s.operand.value) }}</td><td>{% if s.optional %}optional{% else %}required{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endfor %}
+</section>
+
+<section id="left-operands">
+<h2>Left operands</h2>
+<p>A left operand names a parameter of a data operation. The operator is the one that a refinement on the left operand uses. The tables of the <a href="#actions">actions</a> give the position of every left operand.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Definition</th><th>Operator</th><th>Right operand</th></tr></thead>
+<tbody>
+{% for o in model.left_operands %}
+<tr id="{{ o.name }}"><td><code>veridas:{{ o.name }}</code></td><td class="def">{{ o.definition }}</td><td class="op"><code>{{ o.operator }}</code></td><td class="op">{% if o.is_list %}{% if o.ordered %}ordered list of {% else %}set of {% endif %}{% endif %}{{ ref(o.value) }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="classes">
+<h2>Classes</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+{% for t in model.classes %}
+<tr id="{{ t.name }}"><td><code>veridas:{{ t.name }}</code></td><td class="def">{{ t.definition }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="properties">
+<h2>Properties</h2>
+<p>The properties describe the parameter slots of the actions and annotate the left operands.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Term</th><th>Kind</th><th>Domain</th><th>Range</th><th>Definition</th></tr></thead>
+<tbody>
+{% for p in model.properties %}
+<tr id="{{ p.name }}"><td><code>veridas:{{ p.name }}</code></td><td>{{ p.kind }}</td><td>{% if p.domain %}{{ ref(p.domain) }}{% endif %}</td><td>{% if p.range %}{{ ref(p.range) }}{% endif %}</td><td class="def">{{ p.definition }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="parameters">
+<h2>Parameter vector</h2>
+<p>A verifier derives the parameter vector of a Duty from the refinements of its Action. The program is not part of the vector.</p>
+<ol>
+<li>Order the slots of the Action by position. Position 1 holds <code>veridas:program</code>, whose right operand identifies the program. A verifier reports it next to the vector.</li>
+<li>For every other slot in this order, the vector holds the right operand of the refinement on the left operand of the slot. It holds the empty value when the slot is optional and the refinement is absent.</li>
+<li>A list whose order is significant keeps its order, and a list that denotes a set is sorted. Integers and decimals are compared by value, hexadecimal strings in lower case, and JSON literals as JSON values.</li>
+</ol>
+<p>The order of the refinements in a Policy and the serialization of the Policy do not change the vector. The function <code>extract_theta</code> of the repository implements these rules.</p>
+</section>
+
+<section id="conformance">
+<h2>Conformance</h2>
+<p>A Policy conforms to the profile when it conforms to the ODRL Information Model, declares the profile, and satisfies the following conditions. The SHACL shapes of the profile check them on the atomic form of the Policy, so that a compact Policy is expanded first.</p>
+<ul>
+<li>A rule has one action.</li>
+<li>The refinements of an action of the profile use the left operands of its slots, at most once, and all required slots are refined.</li>
+<li>A refinement uses the operator that its left operand admits. Its right operand has the datatype and the list form that the left operand declares, and a list repeats no element.</li>
+<li>The right operands of <code>veridas:minClassSize</code> and <code>veridas:minGroupSize</code> are integers of at least 2, and that of <code>veridas:suppressedShare</code> is a decimal from 0 to 1, with 1 excluded. The digests of <code>veridas:program</code>, <code>veridas:keyCommitment</code> and <code>veridas:schemaDigest</code> have 32 bytes. The fold is <code>count</code>, <code>sum</code> or <code>mean</code>, and the cutoff of <code>veridas:earliestTimestamp</code> is an instant in UTC with whole seconds.</li>
+<li>For <code>veridas:kAnonymize</code>, the quasi-identifiers are retained attributes.</li>
+<li>For <code>veridas:aggregateStatistics</code>, the fold attribute is present when the fold is <code>sum</code> or <code>mean</code>, and absent when it is <code>count</code>.</li>
+<li>An obligation names its assignee.</li>
+</ul>
+<p>SHACL does not reach into a JSON literal. The validator of the repository checks that the hierarchy gives one to three positive widths for exactly the quasi-identifiers, that the scope has one or two clauses of an attribute, an operator among <code>eq</code>, <code>gteq</code> and <code>lteq</code>, and a value, that the ranges are one to four, each with <code>min</code> at most <code>max</code>, and that there are at most three quasi-identifiers and four attributes in the group key. Values below 2<sup>32</sup> are admitted.</p>
+<p>The conformance of the Policy to the ODRL Information Model is checked with the SHACL shapes that the repository <a href="https://github.com/w3c/poe">w3c/poe</a> publishes. The repository of the profile holds {{ negatives }} Policies that violate the profile, with the message that the checker reports.</p>
+</section>
+
+<section id="examples">
+<h2>Examples</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Policy</th><th>Action</th><th>Duty</th><th>Description</th></tr></thead>
+<tbody>
+{% for e in examples %}
+<tr><td><a href="examples/{{ e.file }}">{{ e.file }}</a></td><td>{{ ref({"text": "veridas:" ~ e.action, "href": "#" ~ e.action}) }}</td><td>{{ e.placement }}</td><td class="def">{{ e.description }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="downloads">
+<h2>Downloads</h2>
+<p>The persistent identifiers below resolve to the files of this site.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Resource</th><th>Format</th><th>Persistent identifier</th></tr></thead>
+<tbody>
+{% for a in artifacts %}
+<tr><td>{{ a.label }}</td><td>{{ a.format }}</td><td><a href="{{ a.file }}">{{ persistent }}{{ a.file }}</a></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="references">
+<h2>References</h2>
+<dl class="terms">
+<dt id="ref-odrl-im">[ODRL-IM]</dt><dd>ODRL Information Model 2.2. W3C Recommendation, 15 February 2018. <a href="https://www.w3.org/TR/odrl-model/">https://www.w3.org/TR/odrl-model/</a></dd>
+<dt id="ref-odrl-vocab">[ODRL-VOCAB]</dt><dd>ODRL Vocabulary and Expression 2.2. W3C Recommendation, 15 February 2018. <a href="https://www.w3.org/TR/odrl-vocab/">https://www.w3.org/TR/odrl-vocab/</a></dd>
+<dt id="ref-odrl-bp">[ODRL-BP]</dt><dd>ODRL V2.2 Profile Best Practices. W3C ODRL Community Group. <a href="https://w3c.github.io/odrl/profile-bp/">https://w3c.github.io/odrl/profile-bp/</a></dd>
+<dt id="ref-prof">[PROF]</dt><dd>The Profiles Vocabulary. W3C. <a href="https://www.w3.org/TR/dx-prof/">https://www.w3.org/TR/dx-prof/</a></dd>
+<dt id="ref-shacl">[SHACL]</dt><dd>Shapes Constraint Language (SHACL). W3C Recommendation. <a href="https://www.w3.org/TR/shacl/">https://www.w3.org/TR/shacl/</a></dd>
+<dt id="ref-skos">[SKOS]</dt><dd>SKOS Simple Knowledge Organization System Reference. W3C Recommendation. <a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a></dd>
+</dl>
+</section>
+
+</main>
+<footer>
+<p>Generated from the sources of the profile by <code>tools/build_site.py</code>.</p>
+</footer>
+</body>
+</html>

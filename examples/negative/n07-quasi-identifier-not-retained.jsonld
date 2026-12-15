@@ -1,0 +1,96 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/veridas/odrl-profile/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "https://example.org/agreements/veridas/01-k-anonymization",
+  "profile": "https://w3id.org/veridas/odrl-profile",
+  "dct:title": "01-k-anonymization",
+  "dct:description": "The consumer may distribute the asset. Before distribution the consumer must k-anonymize it, and the attested program checks that every class over age and education holds at least 5 records.",
+  "permission": [
+    {
+      "@type": "Permission",
+      "assigner": "https://example.org/parties/provider",
+      "assignee": "https://example.org/parties/consumer",
+      "target": "https://example.org/assets/adult-census",
+      "action": "distribute",
+      "duty": [
+        {
+          "@type": "Duty",
+          "target": "https://example.org/assets/adult-census",
+          "action": {
+            "rdf:value": {
+              "@id": "veridas:kAnonymize"
+            },
+            "refinement": [
+              {
+                "leftOperand": "program",
+                "operator": "eq",
+                "rightOperand": {
+                  "@value": "18d68b9d8e98b51dbf555970750c3c8d2295ed46f6b7a94a899767ff44b650e6",
+                  "@type": "xsd:hexBinary"
+                }
+              },
+              {
+                "leftOperand": "retainedAttributes",
+                "operator": "eq",
+                "rightOperand": {
+                  "@list": [
+                    "age",
+                    "education_num",
+                    "sex",
+                    "occupation"
+                  ]
+                }
+              },
+              {
+                "leftOperand": "quasiIdentifiers",
+                "operator": "eq",
+                "rightOperand": {
+                  "@list": [
+                    "age",
+                    "race"
+                  ]
+                }
+              },
+              {
+                "leftOperand": "generalization",
+                "operator": "eq",
+                "rightOperand": {
+                  "@value": {
+                    "age": [
+                      5,
+                      10,
+                      20
+                    ],
+                    "education_num": [
+                      2,
+                      4,
+                      8
+                    ]
+                  },
+                  "@type": "@json"
+                }
+              },
+              {
+                "leftOperand": "minClassSize",
+                "operator": "gteq",
+                "rightOperand": 5
+              },
+              {
+                "leftOperand": "suppressedShare",
+                "operator": "lteq",
+                "rightOperand": {
+                  "@value": "0.02",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          },
+          "output": "https://example.org/assets/adult-census-k-anonymized"
+        }
+      ]
+    }
+  ]
+}
