@@ -27,7 +27,7 @@ body {
   color: var(--fg);
   font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-header, nav, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
+header, nav, main { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
 header { padding-top: 2rem; }
 header nav { padding: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.25rem; }
@@ -55,7 +55,7 @@ td:first-child code, td.op code { white-space: nowrap; }
 td.def { min-width: 16rem; }
 section.term { margin-bottom: 1.5rem; }
 .note { color: var(--muted); }
-footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 3rem; }
+main { padding-bottom: 3rem; }
 @media (max-width: 40rem) {
   dl.meta { grid-template-columns: 1fr; gap: 0; }
   dl.meta dd { margin-bottom: 0.5rem; }
