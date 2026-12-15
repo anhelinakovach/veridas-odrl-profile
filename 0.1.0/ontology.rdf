@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF xmlns:dct="http://purl.org/dc/terms/" xmlns:odrl="http://www.w3.org/ns/odrl/2/" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:vann="http://purl.org/vocab/vann/" xmlns:veridas="https://w3id.org/veridas/ns#">
+  <rdf:Description rdf:nodeID="cb1052595cdebe6bf434fb9e8f0632b7f38b7b3bf853da30f663afd909292f769cc">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#schemaDigest" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb10cababfff66c7a70c5546b7e75eb08183f2479f0acb1b078594f2b04ad58e4d2">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#retainedAttributes" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb11b8f1baf056770356505eea98d909b9f8f0937226fdc1f24f41e373daaf66a87">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#earliestTimestamp" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb137813a55cd3739196566b4842b9a91d6e922e2439ae32f681bc6a5b0c7450eb5">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#timestampAttribute" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb155c37a4348cd622bfb19d73b8d12c46044d886ccf62b4588f6c5031d21d955f5">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#generalization" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb17c4de3795d5af7ab80f0a5194c3d953efce60e6ea6c1cde91b5b99e832d70938">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#quasiIdentifiers" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb194e916dc0e91e7e0c47265367046102007936807c88c515b682de4991475fdba">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#minClassSize" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1a2c06a419b9facdbef161ce109d7ec19b88a0d2d22056cee29b9428cc44d75ca">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#keyCommitment" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1a3c60c8af2398d03ace783f7286c433625b83a9bc0e92427261d0f234005d728">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#retainedAttributes" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1bc1efa53d2047d61c2ead2130062d3f294795663e809c818723d56a94005735c">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#fold" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1bdec39c89ac35ed39366551145d62a5bac777aae32dea841bcd76d4bac5191ef">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#groupKey" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1daefd2f5d0be889f901912401171435b58c0fb6c34d7c19e71a247d86730c451">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#requiredAttributes" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2184b958cd30ad6ad7ed59d4cf8430c7e3b2c959e19014e7d5ce4c0469e08b23">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#program" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb24fc83d3086458a28ea394920471a2a8b87c067e63184871ced17b57aa3154766">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#foldAttribute" />
+    <veridas:slotOptional rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:slotOptional>
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2697bf37a857a43707262e743a3efae680e283069770986a3443da39834b91b5c">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#recordScope" />
+    <veridas:slotOptional rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:slotOptional>
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb28091b7ed9e7de600f63a4c30d3941aada943fc028ed83e23863a879f35a62b43">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#valueRanges" />
+    <veridas:slotOptional rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:slotOptional>
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb3002864a894f8346c36a2976343faf590d362ad1b88e0e565caaf6fdff174100">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#program" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb5ad814a0601a41ef637c727be9ef3917b7349324a6bf8d461f2271aa19036ae3">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#program" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbbfb8bfbbb5bf598cde608c6cc3f2d05f62e4b4870ebe11be283fba8faad342a8">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#program" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbbfd8d86b3f91224ce12b0f3ffafd0538fac6eb73de556f006cc03137fb7de186">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#suppressedShare" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbc71ce6d5851c95d9aafd41eee6c0ea76f3c9eb7cccc582052978db1c91c43356">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#program" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbf65f99e94f95cd9db2780457b2ab501fd340b86cb1d2a664b36d5df20da004ed">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#minGroupSize" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbfe2ddf0e3a4da494d9d79bdd112f898715a11878d5b3b709d272800b18222ef5">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#pseudonymizedAttribute" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbfe46ad4063a191758e2ed037cfc5ea9c26d2ac4d40b41f7c74fe13d1b8ef207f">
+    <rdf:type rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <veridas:slotOperand rdf:resource="https://w3id.org/veridas/ns#program" />
+    <veridas:slotPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</veridas:slotPosition>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/conformsTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/modified">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Collection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Concept">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#member">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#ActionCollection">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Collection" />
+    <rdfs:label xml:lang="en">VERIDAS actions</rdfs:label>
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#aggregateStatistics" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#assertQuality" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#enforceRetention" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#kAnonymize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#minimize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#pseudonymize" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#ClassCollection">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Collection" />
+    <rdfs:label xml:lang="en">VERIDAS classes</rdfs:label>
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#LeftOperandCollection">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Collection" />
+    <rdfs:label xml:lang="en">VERIDAS left operands</rdfs:label>
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#earliestTimestamp" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#fold" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#foldAttribute" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#generalization" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#groupKey" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#keyCommitment" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#minClassSize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#minGroupSize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#program" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#pseudonymizedAttribute" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#quasiIdentifiers" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#recordScope" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#requiredAttributes" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#retainedAttributes" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#schemaDigest" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#suppressedShare" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#timestampAttribute" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#valueRanges" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#ParameterSlot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">Parameter slot</rdfs:label>
+    <skos:definition xml:lang="en">A parameter of an action. It names the left operand of the refinement that fixes the parameter, the position of the parameter among the parameters of the action, and whether the refinement may be absent.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#PropertyCollection">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Collection" />
+    <rdfs:label xml:lang="en">VERIDAS properties</rdfs:label>
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#admittedOperator" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#listValued" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#orderSignificant" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#parameterSlot" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#rightOperandDatatype" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#slotOperand" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#slotOptional" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#slotPosition" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#admittedOperator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">admitted operator</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/Operator" />
+    <skos:definition xml:lang="en">The one operator that a constraint on the left operand may use.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#aggregateStatistics">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">aggregate statistics</rdfs:label>
+    <skos:definition xml:lang="en">To anonymize a dataset Asset by releasing, in increasing order of the group key, the key, the number of records and one statistic of every group of records in scope that holds at least a minimum number of records. The statistic is a count, a sum or a mean. It differs from odrl:aggregate, which uses the Asset as part of a composite collection.</skos:definition>
+    <odrl:includedIn rdf:resource="http://www.w3.org/ns/odrl/2/anonymize" />
+    <veridas:parameterSlot rdf:nodeID="cb1bc1efa53d2047d61c2ead2130062d3f294795663e809c818723d56a94005735c" />
+    <veridas:parameterSlot rdf:nodeID="cb1bdec39c89ac35ed39366551145d62a5bac777aae32dea841bcd76d4bac5191ef" />
+    <veridas:parameterSlot rdf:nodeID="cb24fc83d3086458a28ea394920471a2a8b87c067e63184871ced17b57aa3154766" />
+    <veridas:parameterSlot rdf:nodeID="cb2697bf37a857a43707262e743a3efae680e283069770986a3443da39834b91b5c" />
+    <veridas:parameterSlot rdf:nodeID="cbbfb8bfbbb5bf598cde608c6cc3f2d05f62e4b4870ebe11be283fba8faad342a8" />
+    <veridas:parameterSlot rdf:nodeID="cbf65f99e94f95cd9db2780457b2ab501fd340b86cb1d2a664b36d5df20da004ed" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#assertQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">assert quality</rdfs:label>
+    <skos:definition xml:lang="en">To check that a dataset Asset satisfies data quality conditions, namely the presence of required attributes, value ranges and conformity to a schema. The action creates no Asset.</skos:definition>
+    <odrl:includedIn rdf:resource="http://www.w3.org/ns/odrl/2/use" />
+    <veridas:parameterSlot rdf:nodeID="cb1052595cdebe6bf434fb9e8f0632b7f38b7b3bf853da30f663afd909292f769cc" />
+    <veridas:parameterSlot rdf:nodeID="cb1daefd2f5d0be889f901912401171435b58c0fb6c34d7c19e71a247d86730c451" />
+    <veridas:parameterSlot rdf:nodeID="cb28091b7ed9e7de600f63a4c30d3941aada943fc028ed83e23863a879f35a62b43" />
+    <veridas:parameterSlot rdf:nodeID="cbfe46ad4063a191758e2ed037cfc5ea9c26d2ac4d40b41f7c74fe13d1b8ef207f" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#earliestTimestamp">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">earliest timestamp</rdfs:label>
+    <skos:definition xml:lang="en">The earliest time that a record of the output dataset carries. The right operand is the cutoff, an instant in UTC with whole seconds, from 1970-01-01T00:00:00Z to 2106-02-07T06:28:15Z.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/gteq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#enforceRetention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">enforce retention</rdfs:label>
+    <skos:definition xml:lang="en">To derive from a dataset Asset the dataset that keeps the records whose timestamp attribute is not earlier than a cutoff.</skos:definition>
+    <odrl:includedIn rdf:resource="http://www.w3.org/ns/odrl/2/derive" />
+    <veridas:parameterSlot rdf:nodeID="cb11b8f1baf056770356505eea98d909b9f8f0937226fdc1f24f41e373daaf66a87" />
+    <veridas:parameterSlot rdf:nodeID="cb137813a55cd3739196566b4842b9a91d6e922e2439ae32f681bc6a5b0c7450eb5" />
+    <veridas:parameterSlot rdf:nodeID="cb5ad814a0601a41ef637c727be9ef3917b7349324a6bf8d461f2271aa19036ae3" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#fold">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">fold</rdfs:label>
+    <skos:definition xml:lang="en">The statistic that the operation computes per group: count, the number of records, sum, the sum of the values of the fold attribute, or mean, that sum divided by the number of records and rounded down.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#foldAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">fold attribute</rdfs:label>
+    <skos:definition xml:lang="en">The attribute name whose values the sum or mean statistic folds. The refinement is absent for the count statistic.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#generalization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">generalization hierarchy</rdfs:label>
+    <skos:definition xml:lang="en">The hierarchy along which the values of the quasi-identifiers are generalized. The right operand is a JSON object that maps every quasi-identifier to the rounding widths of its levels, one to three positive integers. Level l replaces a value v by v rounded down to a multiple of the l-th width, and a value may also be suppressed to null.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#groupKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">group key</rdfs:label>
+    <skos:definition xml:lang="en">The list of one to four attribute names whose values form the key of a group. The order is significant: the key compares the last attribute first, and the output lists the groups in increasing order of the key.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:listValued rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:listValued>
+    <veridas:orderSignificant rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:orderSignificant>
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#kAnonymize">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">k-anonymize</rdfs:label>
+    <skos:definition xml:lang="en">To anonymize a dataset Asset into a derivative dataset that is k-anonymous over a set of quasi-identifiers, by projection onto retained attributes, generalization of the quasi-identifiers along a hierarchy, and suppression of a bounded share of records.</skos:definition>
+    <odrl:includedIn rdf:resource="http://www.w3.org/ns/odrl/2/anonymize" />
+    <veridas:parameterSlot rdf:nodeID="cb155c37a4348cd622bfb19d73b8d12c46044d886ccf62b4588f6c5031d21d955f5" />
+    <veridas:parameterSlot rdf:nodeID="cb17c4de3795d5af7ab80f0a5194c3d953efce60e6ea6c1cde91b5b99e832d70938" />
+    <veridas:parameterSlot rdf:nodeID="cb194e916dc0e91e7e0c47265367046102007936807c88c515b682de4991475fdba" />
+    <veridas:parameterSlot rdf:nodeID="cb1a3c60c8af2398d03ace783f7286c433625b83a9bc0e92427261d0f234005d728" />
+    <veridas:parameterSlot rdf:nodeID="cbbfd8d86b3f91224ce12b0f3ffafd0538fac6eb73de556f006cc03137fb7de186" />
+    <veridas:parameterSlot rdf:nodeID="cbc71ce6d5851c95d9aafd41eee6c0ea76f3c9eb7cccc582052978db1c91c43356" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#keyCommitment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">key commitment</rdfs:label>
+    <skos:definition xml:lang="en">The commitment to the secret key of the keyed hash, a field element as 32 bytes, most significant first.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#hexBinary" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#listValued">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">list valued</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean" />
+    <skos:definition xml:lang="en">True when the right operand is a list.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#minClassSize">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">minimum class size</rdfs:label>
+    <skos:definition xml:lang="en">The smallest number of records in a class of the output dataset, where a class holds the records with equal values of the quasi-identifiers. The right operand is an integer of at least 2.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/gteq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#minGroupSize">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">minimum group size</rdfs:label>
+    <skos:definition xml:lang="en">The smallest number of records of a group that the output dataset releases. The right operand is an integer of at least 2.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/gteq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#minimize">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">minimize</rdfs:label>
+    <skos:definition xml:lang="en">To derive from a dataset Asset the dataset that keeps, of every record, the values of a given set of attributes.</skos:definition>
+    <odrl:includedIn rdf:resource="http://www.w3.org/ns/odrl/2/derive" />
+    <veridas:parameterSlot rdf:nodeID="cb10cababfff66c7a70c5546b7e75eb08183f2479f0acb1b078594f2b04ad58e4d2" />
+    <veridas:parameterSlot rdf:nodeID="cb3002864a894f8346c36a2976343faf590d362ad1b88e0e565caaf6fdff174100" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#orderSignificant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">order significant</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean" />
+    <skos:definition xml:lang="en">True when the order of a list-valued right operand is significant. The property is absent for a right operand that denotes a set.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#parameterSlot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">parameter slot</rdfs:label>
+    <rdfs:range rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <skos:definition xml:lang="en">Relates an action of the profile to one of its parameter slots.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#program">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">program</rdfs:label>
+    <skos:definition xml:lang="en">The certified program that checks the data operation. The right operand is its digest, which identifies it in the Data App Store: an element of the scalar field of the proof system as 32 bytes, most significant first.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#hexBinary" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#pseudonymize">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/Action" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">pseudonymize</rdfs:label>
+    <skos:definition xml:lang="en">To derive from a dataset Asset a dataset in which the non-null values of one attribute are replaced by keyed hashes under a secret key that a commitment fixes. Pseudonymization is not anonymization, hence the action is included in odrl:derive.</skos:definition>
+    <odrl:includedIn rdf:resource="http://www.w3.org/ns/odrl/2/derive" />
+    <veridas:parameterSlot rdf:nodeID="cb1a2c06a419b9facdbef161ce109d7ec19b88a0d2d22056cee29b9428cc44d75ca" />
+    <veridas:parameterSlot rdf:nodeID="cb2184b958cd30ad6ad7ed59d4cf8430c7e3b2c959e19014e7d5ce4c0469e08b23" />
+    <veridas:parameterSlot rdf:nodeID="cbfe2ddf0e3a4da494d9d79bdd112f898715a11878d5b3b709d272800b18222ef5" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#pseudonymizedAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">pseudonymized attribute</rdfs:label>
+    <skos:definition xml:lang="en">The name of the attribute whose values the operation replaces by keyed hashes.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#quasiIdentifiers">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">quasi-identifiers</rdfs:label>
+    <skos:definition xml:lang="en">The set of attribute names, one to three of the retained attributes, over which the classes of the output dataset are formed. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:listValued rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:listValued>
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#recordScope">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">record scope</rdfs:label>
+    <skos:definition xml:lang="en">The predicate that selects the records which enter the operation. The right operand is a JSON array of one or two clauses, and a record is in scope when it satisfies all of them. A clause is an object with the members attribute, an attribute name, operator, one of eq, gteq and lteq, and value, a non-negative integer. Absence of the refinement selects all records.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#requiredAttributes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">required attributes</rdfs:label>
+    <skos:definition xml:lang="en">The set of attribute names that every record of the Asset carries with a non-null value. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:listValued rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:listValued>
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#retainedAttributes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">retained attributes</rdfs:label>
+    <skos:definition xml:lang="en">The set of attribute names that the records of the output dataset carry. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:listValued rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</veridas:listValued>
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#rightOperandDatatype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">right operand datatype</rdfs:label>
+    <skos:definition xml:lang="en">The datatype of the right operand, or of its elements for a list. The value is the IRI of the datatype.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#schemaDigest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">schema digest</rdfs:label>
+    <skos:definition xml:lang="en">The digest of the schema that the Asset conforms to, a field element as 32 bytes, most significant first.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#hexBinary" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#slotOperand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">slot operand</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <skos:definition xml:lang="en">The left operand of the refinement that fixes the parameter of a slot.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#slotOptional">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">slot optional</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean" />
+    <skos:definition xml:lang="en">True when the refinement of the slot may be absent. The property is absent for a required slot.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#slotPosition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdfs:domain rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">slot position</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <skos:definition xml:lang="en">The position of a slot among the parameters of an action, counted from 1. The program occupies position 1 and is not part of the parameter vector. The other positions order the entries of the vector.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#suppressedShare">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">suppressed share</rdfs:label>
+    <skos:definition xml:lang="en">The share of the records of the input dataset that are absent from the output dataset. The right operand is a decimal from 0 to 1, with 1 excluded, and at most six digits after the point.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/lteq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#timestampAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">timestamp attribute</rdfs:label>
+    <skos:definition xml:lang="en">The name of the attribute that carries the time of a record, in seconds since 1970-01-01T00:00:00Z.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/ns#valueRanges">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept" />
+    <rdf:type rdf:resource="http://www.w3.org/ns/odrl/2/LeftOperand" />
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/veridas/odrl-profile" />
+    <rdfs:label xml:lang="en">value ranges</rdfs:label>
+    <skos:definition xml:lang="en">The closed intervals within which the values of the listed attributes lie in every record. The right operand is a JSON array of one to four objects with the members attribute, an attribute name, and min and max, non-negative integers. A null value counts as 0.</skos:definition>
+    <veridas:admittedOperator rdf:resource="http://www.w3.org/ns/odrl/2/eq" />
+    <veridas:rightOperandDatatype rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/veridas/odrl-profile">
+    <dct:conformsTo rdf:resource="https://www.w3.org/TR/odrl-model/" />
+    <dct:creator>Anhelina Kovach</dct:creator>
+    <dct:description xml:lang="en">ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand.</dct:description>
+    <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/" />
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-15</dct:modified>
+    <dct:title xml:lang="en">VERIDAS ODRL Profile</dct:title>
+    <vann:preferredNamespacePrefix xml:lang="en">veridas</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://w3id.org/veridas/ns#</vann:preferredNamespaceUri>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology" />
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Collection" />
+    <rdfs:label xml:lang="en">VERIDAS ODRL Profile</rdfs:label>
+    <owl:versionIRI rdf:resource="https://w3id.org/veridas/odrl-profile/0.1.0" />
+    <owl:versionInfo>0.1.0</owl:versionInfo>
+    <skos:member rdf:resource="http://www.w3.org/ns/odrl/2/anonymize" />
+    <skos:member rdf:resource="http://www.w3.org/ns/odrl/2/archive" />
+    <skos:member rdf:resource="http://www.w3.org/ns/odrl/2/derive" />
+    <skos:member rdf:resource="http://www.w3.org/ns/odrl/2/distribute" />
+    <skos:member rdf:resource="http://www.w3.org/ns/odrl/2/output" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#ActionCollection" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#ClassCollection" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#LeftOperandCollection" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#ParameterSlot" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#PropertyCollection" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#admittedOperator" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#aggregateStatistics" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#assertQuality" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#earliestTimestamp" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#enforceRetention" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#fold" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#foldAttribute" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#generalization" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#groupKey" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#kAnonymize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#keyCommitment" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#listValued" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#minClassSize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#minGroupSize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#minimize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#orderSignificant" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#parameterSlot" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#program" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#pseudonymize" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#pseudonymizedAttribute" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#quasiIdentifiers" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#recordScope" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#requiredAttributes" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#retainedAttributes" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#rightOperandDatatype" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#schemaDigest" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#slotOperand" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#slotOptional" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#slotPosition" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#suppressedShare" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#timestampAttribute" />
+    <skos:member rdf:resource="https://w3id.org/veridas/ns#valueRanges" />
+  </rdf:Description>
+</rdf:RDF>

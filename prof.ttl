@@ -1,0 +1,113 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/veridas/odrl-profile> a prof:Profile ;
+    dct:creator "Anhelina Kovach" ;
+    dct:description "ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand."@en ;
+    dct:issued "2026-12-15"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15"^^xsd:date ;
+    dct:title "VERIDAS ODRL Profile"@en ;
+    owl:versionInfo "0.1.0" ;
+    prof:hasResource <https://w3id.org/veridas/odrl-profile/prof.ttl#context>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#example-01>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#example-02>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#example-03>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#example-04>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#example-05>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#example-06>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#shapes>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#specification>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#vocabulary-jsonld>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#vocabulary-rdfxml>,
+        <https://w3id.org/veridas/odrl-profile/prof.ttl#vocabulary-turtle> ;
+    prof:isProfileOf odrl:core .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#context> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "JSON-LD context of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/context.jsonld> ;
+    prof:hasRole role:schema .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#example-01> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Example policy 01-k-anonymization of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/examples/01-k-anonymization.jsonld> ;
+    prof:hasRole role:example .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#example-02> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Example policy 02-aggregation of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/examples/02-aggregation.jsonld> ;
+    prof:hasRole role:example .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#example-03> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Example policy 03-minimization of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/examples/03-minimization.jsonld> ;
+    prof:hasRole role:example .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#example-04> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Example policy 04-pseudonymization of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/examples/04-pseudonymization.jsonld> ;
+    prof:hasRole role:example .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#example-05> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Example policy 05-quality-assertion of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/examples/05-quality-assertion.jsonld> ;
+    prof:hasRole role:example .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#example-06> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Example policy 06-retention-filter of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/examples/06-retention-filter.jsonld> ;
+    prof:hasRole role:example .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#shapes> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/shacl/> ;
+    dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dct:title "SHACL shapes of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/shapes.ttl> ;
+    prof:hasRole role:validation .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#specification> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/html/> ;
+    dct:format <https://www.iana.org/assignments/media-types/text/html> ;
+    dct:title "Specification of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/index.html> ;
+    prof:hasRole role:specification .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#vocabulary-jsonld> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dct:title "Vocabulary in JSON-LD of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/ontology.jsonld> ;
+    prof:hasRole role:vocabulary .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#vocabulary-rdfxml> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/rdf-syntax-grammar/> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/rdf+xml> ;
+    dct:title "Vocabulary in RDF/XML of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/ontology.rdf> ;
+    prof:hasRole role:vocabulary .
+
+<https://w3id.org/veridas/odrl-profile/prof.ttl#vocabulary-turtle> a prof:ResourceDescriptor ;
+    dct:conformsTo <https://www.w3.org/TR/turtle/> ;
+    dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dct:title "Vocabulary in Turtle of the VERIDAS ODRL Profile"@en ;
+    prof:hasArtifact <https://w3id.org/veridas/odrl-profile/ontology.ttl> ;
+    prof:hasRole role:vocabulary .
+

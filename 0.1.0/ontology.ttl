@@ -1,0 +1,292 @@
+@prefix veridas: <https://w3id.org/veridas/ns#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology and SKOS collection of the profile. Both carry the profile identifier.
+
+<https://w3id.org/veridas/odrl-profile>
+    a owl:Ontology, skos:Collection ;
+    rdfs:label "VERIDAS ODRL Profile"@en ;
+    dct:title "VERIDAS ODRL Profile"@en ;
+    dct:description "ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://w3id.org/veridas/odrl-profile/0.1.0> ;
+    dct:modified "2026-12-15"^^xsd:date ;
+    dct:creator "Anhelina Kovach" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:conformsTo <https://www.w3.org/TR/odrl-model/> ;
+    vann:preferredNamespacePrefix "veridas"@en ;
+    vann:preferredNamespaceUri "https://w3id.org/veridas/ns#"^^xsd:anyURI ;
+    skos:member veridas:ActionCollection, veridas:LeftOperandCollection, veridas:ClassCollection,
+        veridas:PropertyCollection,
+        odrl:anonymize, odrl:derive, odrl:distribute, odrl:archive, odrl:output,
+        veridas:kAnonymize, veridas:aggregateStatistics, veridas:minimize, veridas:pseudonymize,
+        veridas:assertQuality, veridas:enforceRetention,
+        veridas:program, veridas:retainedAttributes, veridas:quasiIdentifiers, veridas:generalization,
+        veridas:minClassSize, veridas:suppressedShare, veridas:recordScope, veridas:groupKey,
+        veridas:fold, veridas:foldAttribute, veridas:minGroupSize, veridas:pseudonymizedAttribute,
+        veridas:keyCommitment, veridas:requiredAttributes, veridas:valueRanges, veridas:schemaDigest,
+        veridas:timestampAttribute, veridas:earliestTimestamp,
+        veridas:ParameterSlot,
+        veridas:parameterSlot, veridas:slotOperand, veridas:slotPosition, veridas:slotOptional,
+        veridas:admittedOperator, veridas:rightOperandDatatype, veridas:listValued, veridas:orderSignificant .
+
+veridas:ActionCollection a skos:Collection ; rdfs:label "VERIDAS actions"@en ;
+    skos:member veridas:kAnonymize, veridas:aggregateStatistics, veridas:minimize, veridas:pseudonymize,
+        veridas:assertQuality, veridas:enforceRetention .
+
+veridas:LeftOperandCollection a skos:Collection ; rdfs:label "VERIDAS left operands"@en ;
+    skos:member veridas:program, veridas:retainedAttributes, veridas:quasiIdentifiers, veridas:generalization,
+        veridas:minClassSize, veridas:suppressedShare, veridas:recordScope, veridas:groupKey,
+        veridas:fold, veridas:foldAttribute, veridas:minGroupSize, veridas:pseudonymizedAttribute,
+        veridas:keyCommitment, veridas:requiredAttributes, veridas:valueRanges, veridas:schemaDigest,
+        veridas:timestampAttribute, veridas:earliestTimestamp .
+
+veridas:ClassCollection a skos:Collection ; rdfs:label "VERIDAS classes"@en ;
+    skos:member veridas:ParameterSlot .
+
+veridas:PropertyCollection a skos:Collection ; rdfs:label "VERIDAS properties"@en ;
+    skos:member veridas:parameterSlot, veridas:slotOperand, veridas:slotPosition, veridas:slotOptional,
+        veridas:admittedOperator, veridas:rightOperandDatatype, veridas:listValued, veridas:orderSignificant .
+
+# Actions
+
+veridas:kAnonymize a odrl:Action, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "k-anonymize"@en ;
+    skos:definition "To anonymize a dataset Asset into a derivative dataset that is k-anonymous over a set of quasi-identifiers, by projection onto retained attributes, generalization of the quasi-identifiers along a hierarchy, and suppression of a bounded share of records."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    odrl:includedIn odrl:anonymize ;
+    veridas:parameterSlot
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:program ; veridas:slotPosition 1 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:retainedAttributes ; veridas:slotPosition 2 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:quasiIdentifiers ; veridas:slotPosition 3 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:generalization ; veridas:slotPosition 4 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:minClassSize ; veridas:slotPosition 5 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:suppressedShare ; veridas:slotPosition 6 ] .
+
+veridas:aggregateStatistics a odrl:Action, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "aggregate statistics"@en ;
+    skos:definition "To anonymize a dataset Asset by releasing, in increasing order of the group key, the key, the number of records and one statistic of every group of records in scope that holds at least a minimum number of records. The statistic is a count, a sum or a mean. It differs from odrl:aggregate, which uses the Asset as part of a composite collection."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    odrl:includedIn odrl:anonymize ;
+    veridas:parameterSlot
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:program ; veridas:slotPosition 1 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:recordScope ; veridas:slotPosition 2 ; veridas:slotOptional true ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:groupKey ; veridas:slotPosition 3 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:fold ; veridas:slotPosition 4 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:foldAttribute ; veridas:slotPosition 5 ; veridas:slotOptional true ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:minGroupSize ; veridas:slotPosition 6 ] .
+
+veridas:minimize a odrl:Action, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "minimize"@en ;
+    skos:definition "To derive from a dataset Asset the dataset that keeps, of every record, the values of a given set of attributes."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    odrl:includedIn odrl:derive ;
+    veridas:parameterSlot
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:program ; veridas:slotPosition 1 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:retainedAttributes ; veridas:slotPosition 2 ] .
+
+veridas:pseudonymize a odrl:Action, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "pseudonymize"@en ;
+    skos:definition "To derive from a dataset Asset a dataset in which the non-null values of one attribute are replaced by keyed hashes under a secret key that a commitment fixes. Pseudonymization is not anonymization, hence the action is included in odrl:derive."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    odrl:includedIn odrl:derive ;
+    veridas:parameterSlot
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:program ; veridas:slotPosition 1 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:pseudonymizedAttribute ; veridas:slotPosition 2 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:keyCommitment ; veridas:slotPosition 3 ] .
+
+veridas:assertQuality a odrl:Action, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "assert quality"@en ;
+    skos:definition "To check that a dataset Asset satisfies data quality conditions, namely the presence of required attributes, value ranges and conformity to a schema. The action creates no Asset."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    odrl:includedIn odrl:use ;
+    veridas:parameterSlot
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:program ; veridas:slotPosition 1 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:requiredAttributes ; veridas:slotPosition 2 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:valueRanges ; veridas:slotPosition 3 ; veridas:slotOptional true ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:schemaDigest ; veridas:slotPosition 4 ] .
+
+veridas:enforceRetention a odrl:Action, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "enforce retention"@en ;
+    skos:definition "To derive from a dataset Asset the dataset that keeps the records whose timestamp attribute is not earlier than a cutoff."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    odrl:includedIn odrl:derive ;
+    veridas:parameterSlot
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:program ; veridas:slotPosition 1 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:timestampAttribute ; veridas:slotPosition 2 ] ,
+        [ a veridas:ParameterSlot ; veridas:slotOperand veridas:earliestTimestamp ; veridas:slotPosition 3 ] .
+
+# Left operands
+
+veridas:program a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "program"@en ;
+    skos:definition "The certified program that checks the data operation. The right operand is its digest, which identifies it in the Data App Store: an element of the scalar field of the proof system as 32 bytes, most significant first."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:hexBinary .
+
+veridas:retainedAttributes a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "retained attributes"@en ;
+    skos:definition "The set of attribute names that the records of the output dataset carry. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string ; veridas:listValued true .
+
+veridas:quasiIdentifiers a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "quasi-identifiers"@en ;
+    skos:definition "The set of attribute names, one to three of the retained attributes, over which the classes of the output dataset are formed. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string ; veridas:listValued true .
+
+veridas:generalization a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "generalization hierarchy"@en ;
+    skos:definition "The hierarchy along which the values of the quasi-identifiers are generalized. The right operand is a JSON object that maps every quasi-identifier to the rounding widths of its levels, one to three positive integers. Level l replaces a value v by v rounded down to a multiple of the l-th width, and a value may also be suppressed to null."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype rdf:JSON .
+
+veridas:minClassSize a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "minimum class size"@en ;
+    skos:definition "The smallest number of records in a class of the output dataset, where a class holds the records with equal values of the quasi-identifiers. The right operand is an integer of at least 2."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:gteq ; veridas:rightOperandDatatype xsd:integer .
+
+veridas:suppressedShare a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "suppressed share"@en ;
+    skos:definition "The share of the records of the input dataset that are absent from the output dataset. The right operand is a decimal from 0 to 1, with 1 excluded, and at most six digits after the point."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:lteq ; veridas:rightOperandDatatype xsd:decimal .
+
+veridas:recordScope a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "record scope"@en ;
+    skos:definition "The predicate that selects the records which enter the operation. The right operand is a JSON array of one or two clauses, and a record is in scope when it satisfies all of them. A clause is an object with the members attribute, an attribute name, operator, one of eq, gteq and lteq, and value, a non-negative integer. Absence of the refinement selects all records."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype rdf:JSON .
+
+veridas:groupKey a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "group key"@en ;
+    skos:definition "The list of one to four attribute names whose values form the key of a group. The order is significant: the key compares the last attribute first, and the output lists the groups in increasing order of the key."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string ; veridas:listValued true ;
+    veridas:orderSignificant true .
+
+veridas:fold a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "fold"@en ;
+    skos:definition "The statistic that the operation computes per group: count, the number of records, sum, the sum of the values of the fold attribute, or mean, that sum divided by the number of records and rounded down."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string .
+
+veridas:foldAttribute a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "fold attribute"@en ;
+    skos:definition "The attribute name whose values the sum or mean statistic folds. The refinement is absent for the count statistic."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string .
+
+veridas:minGroupSize a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "minimum group size"@en ;
+    skos:definition "The smallest number of records of a group that the output dataset releases. The right operand is an integer of at least 2."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:gteq ; veridas:rightOperandDatatype xsd:integer .
+
+veridas:pseudonymizedAttribute a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "pseudonymized attribute"@en ;
+    skos:definition "The name of the attribute whose values the operation replaces by keyed hashes."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string .
+
+veridas:keyCommitment a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "key commitment"@en ;
+    skos:definition "The commitment to the secret key of the keyed hash, a field element as 32 bytes, most significant first."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:hexBinary .
+
+veridas:requiredAttributes a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "required attributes"@en ;
+    skos:definition "The set of attribute names that every record of the Asset carries with a non-null value. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string ; veridas:listValued true .
+
+veridas:valueRanges a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "value ranges"@en ;
+    skos:definition "The closed intervals within which the values of the listed attributes lie in every record. The right operand is a JSON array of one to four objects with the members attribute, an attribute name, and min and max, non-negative integers. A null value counts as 0."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype rdf:JSON .
+
+veridas:schemaDigest a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "schema digest"@en ;
+    skos:definition "The digest of the schema that the Asset conforms to, a field element as 32 bytes, most significant first."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:hexBinary .
+
+veridas:timestampAttribute a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "timestamp attribute"@en ;
+    skos:definition "The name of the attribute that carries the time of a record, in seconds since 1970-01-01T00:00:00Z."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:eq ; veridas:rightOperandDatatype xsd:string .
+
+veridas:earliestTimestamp a odrl:LeftOperand, owl:NamedIndividual, skos:Concept ;
+    rdfs:label "earliest timestamp"@en ;
+    skos:definition "The earliest time that a record of the output dataset carries. The right operand is the cutoff, an instant in UTC with whole seconds, from 1970-01-01T00:00:00Z to 2106-02-07T06:28:15Z."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> ;
+    veridas:admittedOperator odrl:gteq ; veridas:rightOperandDatatype xsd:dateTime .
+
+# Classes
+
+veridas:ParameterSlot a owl:Class, skos:Concept ;
+    rdfs:label "Parameter slot"@en ;
+    skos:definition "A parameter of an action. It names the left operand of the refinement that fixes the parameter, the position of the parameter among the parameters of the action, and whether the refinement may be absent."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+
+# Properties
+
+veridas:parameterSlot a owl:ObjectProperty, skos:Concept ;
+    rdfs:label "parameter slot"@en ; rdfs:domain odrl:Action ; rdfs:range veridas:ParameterSlot ;
+    skos:definition "Relates an action of the profile to one of its parameter slots."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:slotOperand a owl:ObjectProperty, skos:Concept ;
+    rdfs:label "slot operand"@en ; rdfs:domain veridas:ParameterSlot ; rdfs:range odrl:LeftOperand ;
+    skos:definition "The left operand of the refinement that fixes the parameter of a slot."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:slotPosition a owl:DatatypeProperty, skos:Concept ;
+    rdfs:label "slot position"@en ; rdfs:domain veridas:ParameterSlot ; rdfs:range xsd:integer ;
+    skos:definition "The position of a slot among the parameters of an action, counted from 1. The program occupies position 1 and is not part of the parameter vector. The other positions order the entries of the vector."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:slotOptional a owl:DatatypeProperty, skos:Concept ;
+    rdfs:label "slot optional"@en ; rdfs:domain veridas:ParameterSlot ; rdfs:range xsd:boolean ;
+    skos:definition "True when the refinement of the slot may be absent. The property is absent for a required slot."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:admittedOperator a owl:ObjectProperty, skos:Concept ;
+    rdfs:label "admitted operator"@en ; rdfs:domain odrl:LeftOperand ; rdfs:range odrl:Operator ;
+    skos:definition "The one operator that a constraint on the left operand may use."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:rightOperandDatatype a owl:AnnotationProperty, skos:Concept ;
+    rdfs:label "right operand datatype"@en ;
+    skos:definition "The datatype of the right operand, or of its elements for a list. The value is the IRI of the datatype."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:listValued a owl:DatatypeProperty, skos:Concept ;
+    rdfs:label "list valued"@en ; rdfs:domain odrl:LeftOperand ; rdfs:range xsd:boolean ;
+    skos:definition "True when the right operand is a list."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+veridas:orderSignificant a owl:DatatypeProperty, skos:Concept ;
+    rdfs:label "order significant"@en ; rdfs:domain odrl:LeftOperand ; rdfs:range xsd:boolean ;
+    skos:definition "True when the order of a list-valued right operand is significant. The property is absent for a right operand that denotes a set."@en ;
+    rdfs:isDefinedBy <https://w3id.org/veridas/odrl-profile> .
+
+# Annotation properties of the metadata, declared for OWL tools.
+
+skos:member a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+dct:title a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+dct:modified a owl:AnnotationProperty .
+dct:creator a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+dct:conformsTo a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+skos:Collection a owl:Class .
+skos:Concept a owl:Class .

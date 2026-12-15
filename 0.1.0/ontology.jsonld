@@ -1,0 +1,1440 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "vann": "http://purl.org/vocab/vann/",
+    "veridas": "https://w3id.org/veridas/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "_:cb1052595cdebe6bf434fb9e8f0632b7f38b7b3bf853da30f663afd909292f769cc",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:schemaDigest"
+      },
+      "veridas:slotPosition": 4
+    },
+    {
+      "@id": "_:cb10cababfff66c7a70c5546b7e75eb08183f2479f0acb1b078594f2b04ad58e4d2",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:retainedAttributes"
+      },
+      "veridas:slotPosition": 2
+    },
+    {
+      "@id": "_:cb11b8f1baf056770356505eea98d909b9f8f0937226fdc1f24f41e373daaf66a87",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:earliestTimestamp"
+      },
+      "veridas:slotPosition": 3
+    },
+    {
+      "@id": "_:cb137813a55cd3739196566b4842b9a91d6e922e2439ae32f681bc6a5b0c7450eb5",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:timestampAttribute"
+      },
+      "veridas:slotPosition": 2
+    },
+    {
+      "@id": "_:cb155c37a4348cd622bfb19d73b8d12c46044d886ccf62b4588f6c5031d21d955f5",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:generalization"
+      },
+      "veridas:slotPosition": 4
+    },
+    {
+      "@id": "_:cb17c4de3795d5af7ab80f0a5194c3d953efce60e6ea6c1cde91b5b99e832d70938",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:quasiIdentifiers"
+      },
+      "veridas:slotPosition": 3
+    },
+    {
+      "@id": "_:cb194e916dc0e91e7e0c47265367046102007936807c88c515b682de4991475fdba",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:minClassSize"
+      },
+      "veridas:slotPosition": 5
+    },
+    {
+      "@id": "_:cb1a2c06a419b9facdbef161ce109d7ec19b88a0d2d22056cee29b9428cc44d75ca",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:keyCommitment"
+      },
+      "veridas:slotPosition": 3
+    },
+    {
+      "@id": "_:cb1a3c60c8af2398d03ace783f7286c433625b83a9bc0e92427261d0f234005d728",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:retainedAttributes"
+      },
+      "veridas:slotPosition": 2
+    },
+    {
+      "@id": "_:cb1bc1efa53d2047d61c2ead2130062d3f294795663e809c818723d56a94005735c",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:fold"
+      },
+      "veridas:slotPosition": 4
+    },
+    {
+      "@id": "_:cb1bdec39c89ac35ed39366551145d62a5bac777aae32dea841bcd76d4bac5191ef",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:groupKey"
+      },
+      "veridas:slotPosition": 3
+    },
+    {
+      "@id": "_:cb1daefd2f5d0be889f901912401171435b58c0fb6c34d7c19e71a247d86730c451",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:requiredAttributes"
+      },
+      "veridas:slotPosition": 2
+    },
+    {
+      "@id": "_:cb2184b958cd30ad6ad7ed59d4cf8430c7e3b2c959e19014e7d5ce4c0469e08b23",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:program"
+      },
+      "veridas:slotPosition": 1
+    },
+    {
+      "@id": "_:cb24fc83d3086458a28ea394920471a2a8b87c067e63184871ced17b57aa3154766",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:foldAttribute"
+      },
+      "veridas:slotOptional": true,
+      "veridas:slotPosition": 5
+    },
+    {
+      "@id": "_:cb2697bf37a857a43707262e743a3efae680e283069770986a3443da39834b91b5c",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:recordScope"
+      },
+      "veridas:slotOptional": true,
+      "veridas:slotPosition": 2
+    },
+    {
+      "@id": "_:cb28091b7ed9e7de600f63a4c30d3941aada943fc028ed83e23863a879f35a62b43",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:valueRanges"
+      },
+      "veridas:slotOptional": true,
+      "veridas:slotPosition": 3
+    },
+    {
+      "@id": "_:cb3002864a894f8346c36a2976343faf590d362ad1b88e0e565caaf6fdff174100",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:program"
+      },
+      "veridas:slotPosition": 1
+    },
+    {
+      "@id": "_:cb5ad814a0601a41ef637c727be9ef3917b7349324a6bf8d461f2271aa19036ae3",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:program"
+      },
+      "veridas:slotPosition": 1
+    },
+    {
+      "@id": "_:cbbfb8bfbbb5bf598cde608c6cc3f2d05f62e4b4870ebe11be283fba8faad342a8",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:program"
+      },
+      "veridas:slotPosition": 1
+    },
+    {
+      "@id": "_:cbbfd8d86b3f91224ce12b0f3ffafd0538fac6eb73de556f006cc03137fb7de186",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:suppressedShare"
+      },
+      "veridas:slotPosition": 6
+    },
+    {
+      "@id": "_:cbc71ce6d5851c95d9aafd41eee6c0ea76f3c9eb7cccc582052978db1c91c43356",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:program"
+      },
+      "veridas:slotPosition": 1
+    },
+    {
+      "@id": "_:cbf65f99e94f95cd9db2780457b2ab501fd340b86cb1d2a664b36d5df20da004ed",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:minGroupSize"
+      },
+      "veridas:slotPosition": 6
+    },
+    {
+      "@id": "_:cbfe2ddf0e3a4da494d9d79bdd112f898715a11878d5b3b709d272800b18222ef5",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:pseudonymizedAttribute"
+      },
+      "veridas:slotPosition": 2
+    },
+    {
+      "@id": "_:cbfe46ad4063a191758e2ed037cfc5ea9c26d2ac4d40b41f7c74fe13d1b8ef207f",
+      "@type": "veridas:ParameterSlot",
+      "veridas:slotOperand": {
+        "@id": "veridas:program"
+      },
+      "veridas:slotPosition": 1
+    },
+    {
+      "@id": "dct:conformsTo",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "dct:creator",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "dct:description",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "dct:license",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "dct:modified",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "dct:title",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "https://w3id.org/veridas/odrl-profile",
+      "@type": [
+        "owl:Ontology",
+        "skos:Collection"
+      ],
+      "dct:conformsTo": {
+        "@id": "https://www.w3.org/TR/odrl-model/"
+      },
+      "dct:creator": "Anhelina Kovach",
+      "dct:description": {
+        "@language": "en",
+        "@value": "ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand."
+      },
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-15"
+      },
+      "dct:title": {
+        "@language": "en",
+        "@value": "VERIDAS ODRL Profile"
+      },
+      "owl:versionIRI": {
+        "@id": "https://w3id.org/veridas/odrl-profile/0.1.0"
+      },
+      "owl:versionInfo": "0.1.0",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "VERIDAS ODRL Profile"
+      },
+      "skos:member": [
+        {
+          "@id": "odrl:anonymize"
+        },
+        {
+          "@id": "odrl:archive"
+        },
+        {
+          "@id": "odrl:derive"
+        },
+        {
+          "@id": "odrl:distribute"
+        },
+        {
+          "@id": "odrl:output"
+        },
+        {
+          "@id": "veridas:ActionCollection"
+        },
+        {
+          "@id": "veridas:ClassCollection"
+        },
+        {
+          "@id": "veridas:LeftOperandCollection"
+        },
+        {
+          "@id": "veridas:ParameterSlot"
+        },
+        {
+          "@id": "veridas:PropertyCollection"
+        },
+        {
+          "@id": "veridas:admittedOperator"
+        },
+        {
+          "@id": "veridas:aggregateStatistics"
+        },
+        {
+          "@id": "veridas:assertQuality"
+        },
+        {
+          "@id": "veridas:earliestTimestamp"
+        },
+        {
+          "@id": "veridas:enforceRetention"
+        },
+        {
+          "@id": "veridas:fold"
+        },
+        {
+          "@id": "veridas:foldAttribute"
+        },
+        {
+          "@id": "veridas:generalization"
+        },
+        {
+          "@id": "veridas:groupKey"
+        },
+        {
+          "@id": "veridas:kAnonymize"
+        },
+        {
+          "@id": "veridas:keyCommitment"
+        },
+        {
+          "@id": "veridas:listValued"
+        },
+        {
+          "@id": "veridas:minClassSize"
+        },
+        {
+          "@id": "veridas:minGroupSize"
+        },
+        {
+          "@id": "veridas:minimize"
+        },
+        {
+          "@id": "veridas:orderSignificant"
+        },
+        {
+          "@id": "veridas:parameterSlot"
+        },
+        {
+          "@id": "veridas:program"
+        },
+        {
+          "@id": "veridas:pseudonymize"
+        },
+        {
+          "@id": "veridas:pseudonymizedAttribute"
+        },
+        {
+          "@id": "veridas:quasiIdentifiers"
+        },
+        {
+          "@id": "veridas:recordScope"
+        },
+        {
+          "@id": "veridas:requiredAttributes"
+        },
+        {
+          "@id": "veridas:retainedAttributes"
+        },
+        {
+          "@id": "veridas:rightOperandDatatype"
+        },
+        {
+          "@id": "veridas:schemaDigest"
+        },
+        {
+          "@id": "veridas:slotOperand"
+        },
+        {
+          "@id": "veridas:slotOptional"
+        },
+        {
+          "@id": "veridas:slotPosition"
+        },
+        {
+          "@id": "veridas:suppressedShare"
+        },
+        {
+          "@id": "veridas:timestampAttribute"
+        },
+        {
+          "@id": "veridas:valueRanges"
+        }
+      ],
+      "vann:preferredNamespacePrefix": {
+        "@language": "en",
+        "@value": "veridas"
+      },
+      "vann:preferredNamespaceUri": {
+        "@type": "xsd:anyURI",
+        "@value": "https://w3id.org/veridas/ns#"
+      }
+    },
+    {
+      "@id": "skos:Collection",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "skos:Concept",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "skos:definition",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "skos:member",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "vann:preferredNamespacePrefix",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "vann:preferredNamespaceUri",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "veridas:ActionCollection",
+      "@type": "skos:Collection",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "VERIDAS actions"
+      },
+      "skos:member": [
+        {
+          "@id": "veridas:aggregateStatistics"
+        },
+        {
+          "@id": "veridas:assertQuality"
+        },
+        {
+          "@id": "veridas:enforceRetention"
+        },
+        {
+          "@id": "veridas:kAnonymize"
+        },
+        {
+          "@id": "veridas:minimize"
+        },
+        {
+          "@id": "veridas:pseudonymize"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:ClassCollection",
+      "@type": "skos:Collection",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "VERIDAS classes"
+      },
+      "skos:member": {
+        "@id": "veridas:ParameterSlot"
+      }
+    },
+    {
+      "@id": "veridas:LeftOperandCollection",
+      "@type": "skos:Collection",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "VERIDAS left operands"
+      },
+      "skos:member": [
+        {
+          "@id": "veridas:earliestTimestamp"
+        },
+        {
+          "@id": "veridas:fold"
+        },
+        {
+          "@id": "veridas:foldAttribute"
+        },
+        {
+          "@id": "veridas:generalization"
+        },
+        {
+          "@id": "veridas:groupKey"
+        },
+        {
+          "@id": "veridas:keyCommitment"
+        },
+        {
+          "@id": "veridas:minClassSize"
+        },
+        {
+          "@id": "veridas:minGroupSize"
+        },
+        {
+          "@id": "veridas:program"
+        },
+        {
+          "@id": "veridas:pseudonymizedAttribute"
+        },
+        {
+          "@id": "veridas:quasiIdentifiers"
+        },
+        {
+          "@id": "veridas:recordScope"
+        },
+        {
+          "@id": "veridas:requiredAttributes"
+        },
+        {
+          "@id": "veridas:retainedAttributes"
+        },
+        {
+          "@id": "veridas:schemaDigest"
+        },
+        {
+          "@id": "veridas:suppressedShare"
+        },
+        {
+          "@id": "veridas:timestampAttribute"
+        },
+        {
+          "@id": "veridas:valueRanges"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:ParameterSlot",
+      "@type": [
+        "owl:Class",
+        "skos:Concept"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Parameter slot"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A parameter of an action. It names the left operand of the refinement that fixes the parameter, the position of the parameter among the parameters of the action, and whether the refinement may be absent."
+      }
+    },
+    {
+      "@id": "veridas:PropertyCollection",
+      "@type": "skos:Collection",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "VERIDAS properties"
+      },
+      "skos:member": [
+        {
+          "@id": "veridas:admittedOperator"
+        },
+        {
+          "@id": "veridas:listValued"
+        },
+        {
+          "@id": "veridas:orderSignificant"
+        },
+        {
+          "@id": "veridas:parameterSlot"
+        },
+        {
+          "@id": "veridas:rightOperandDatatype"
+        },
+        {
+          "@id": "veridas:slotOperand"
+        },
+        {
+          "@id": "veridas:slotOptional"
+        },
+        {
+          "@id": "veridas:slotPosition"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:admittedOperator",
+      "@type": [
+        "owl:ObjectProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "odrl:LeftOperand"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "admitted operator"
+      },
+      "rdfs:range": {
+        "@id": "odrl:Operator"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The one operator that a constraint on the left operand may use."
+      }
+    },
+    {
+      "@id": "veridas:aggregateStatistics",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:Action"
+      ],
+      "odrl:includedIn": {
+        "@id": "odrl:anonymize"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "aggregate statistics"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "To anonymize a dataset Asset by releasing, in increasing order of the group key, the key, the number of records and one statistic of every group of records in scope that holds at least a minimum number of records. The statistic is a count, a sum or a mean. It differs from odrl:aggregate, which uses the Asset as part of a composite collection."
+      },
+      "veridas:parameterSlot": [
+        {
+          "@id": "_:cb1bc1efa53d2047d61c2ead2130062d3f294795663e809c818723d56a94005735c"
+        },
+        {
+          "@id": "_:cb1bdec39c89ac35ed39366551145d62a5bac777aae32dea841bcd76d4bac5191ef"
+        },
+        {
+          "@id": "_:cb24fc83d3086458a28ea394920471a2a8b87c067e63184871ced17b57aa3154766"
+        },
+        {
+          "@id": "_:cb2697bf37a857a43707262e743a3efae680e283069770986a3443da39834b91b5c"
+        },
+        {
+          "@id": "_:cbbfb8bfbbb5bf598cde608c6cc3f2d05f62e4b4870ebe11be283fba8faad342a8"
+        },
+        {
+          "@id": "_:cbf65f99e94f95cd9db2780457b2ab501fd340b86cb1d2a664b36d5df20da004ed"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:assertQuality",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:Action"
+      ],
+      "odrl:includedIn": {
+        "@id": "odrl:use"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "assert quality"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "To check that a dataset Asset satisfies data quality conditions, namely the presence of required attributes, value ranges and conformity to a schema. The action creates no Asset."
+      },
+      "veridas:parameterSlot": [
+        {
+          "@id": "_:cb1052595cdebe6bf434fb9e8f0632b7f38b7b3bf853da30f663afd909292f769cc"
+        },
+        {
+          "@id": "_:cb1daefd2f5d0be889f901912401171435b58c0fb6c34d7c19e71a247d86730c451"
+        },
+        {
+          "@id": "_:cb28091b7ed9e7de600f63a4c30d3941aada943fc028ed83e23863a879f35a62b43"
+        },
+        {
+          "@id": "_:cbfe46ad4063a191758e2ed037cfc5ea9c26d2ac4d40b41f7c74fe13d1b8ef207f"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:earliestTimestamp",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "earliest timestamp"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The earliest time that a record of the output dataset carries. The right operand is the cutoff, an instant in UTC with whole seconds, from 1970-01-01T00:00:00Z to 2106-02-07T06:28:15Z."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:gteq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "veridas:enforceRetention",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:Action"
+      ],
+      "odrl:includedIn": {
+        "@id": "odrl:derive"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "enforce retention"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "To derive from a dataset Asset the dataset that keeps the records whose timestamp attribute is not earlier than a cutoff."
+      },
+      "veridas:parameterSlot": [
+        {
+          "@id": "_:cb11b8f1baf056770356505eea98d909b9f8f0937226fdc1f24f41e373daaf66a87"
+        },
+        {
+          "@id": "_:cb137813a55cd3739196566b4842b9a91d6e922e2439ae32f681bc6a5b0c7450eb5"
+        },
+        {
+          "@id": "_:cb5ad814a0601a41ef637c727be9ef3917b7349324a6bf8d461f2271aa19036ae3"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:fold",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "fold"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The statistic that the operation computes per group: count, the number of records, sum, the sum of the values of the fold attribute, or mean, that sum divided by the number of records and rounded down."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:foldAttribute",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "fold attribute"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The attribute name whose values the sum or mean statistic folds. The refinement is absent for the count statistic."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:generalization",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "generalization hierarchy"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The hierarchy along which the values of the quasi-identifiers are generalized. The right operand is a JSON object that maps every quasi-identifier to the rounding widths of its levels, one to three positive integers. Level l replaces a value v by v rounded down to a multiple of the l-th width, and a value may also be suppressed to null."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "veridas:groupKey",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "group key"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The list of one to four attribute names whose values form the key of a group. The order is significant: the key compares the last attribute first, and the output lists the groups in increasing order of the key."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:listValued": true,
+      "veridas:orderSignificant": true,
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:kAnonymize",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:Action"
+      ],
+      "odrl:includedIn": {
+        "@id": "odrl:anonymize"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "k-anonymize"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "To anonymize a dataset Asset into a derivative dataset that is k-anonymous over a set of quasi-identifiers, by projection onto retained attributes, generalization of the quasi-identifiers along a hierarchy, and suppression of a bounded share of records."
+      },
+      "veridas:parameterSlot": [
+        {
+          "@id": "_:cb155c37a4348cd622bfb19d73b8d12c46044d886ccf62b4588f6c5031d21d955f5"
+        },
+        {
+          "@id": "_:cb17c4de3795d5af7ab80f0a5194c3d953efce60e6ea6c1cde91b5b99e832d70938"
+        },
+        {
+          "@id": "_:cb194e916dc0e91e7e0c47265367046102007936807c88c515b682de4991475fdba"
+        },
+        {
+          "@id": "_:cb1a3c60c8af2398d03ace783f7286c433625b83a9bc0e92427261d0f234005d728"
+        },
+        {
+          "@id": "_:cbbfd8d86b3f91224ce12b0f3ffafd0538fac6eb73de556f006cc03137fb7de186"
+        },
+        {
+          "@id": "_:cbc71ce6d5851c95d9aafd41eee6c0ea76f3c9eb7cccc582052978db1c91c43356"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:keyCommitment",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "key commitment"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The commitment to the secret key of the keyed hash, a field element as 32 bytes, most significant first."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:hexBinary"
+      }
+    },
+    {
+      "@id": "veridas:listValued",
+      "@type": [
+        "owl:DatatypeProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "odrl:LeftOperand"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "list valued"
+      },
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "True when the right operand is a list."
+      }
+    },
+    {
+      "@id": "veridas:minClassSize",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "minimum class size"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The smallest number of records in a class of the output dataset, where a class holds the records with equal values of the quasi-identifiers. The right operand is an integer of at least 2."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:gteq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "veridas:minGroupSize",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "minimum group size"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The smallest number of records of a group that the output dataset releases. The right operand is an integer of at least 2."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:gteq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "veridas:minimize",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:Action"
+      ],
+      "odrl:includedIn": {
+        "@id": "odrl:derive"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "minimize"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "To derive from a dataset Asset the dataset that keeps, of every record, the values of a given set of attributes."
+      },
+      "veridas:parameterSlot": [
+        {
+          "@id": "_:cb10cababfff66c7a70c5546b7e75eb08183f2479f0acb1b078594f2b04ad58e4d2"
+        },
+        {
+          "@id": "_:cb3002864a894f8346c36a2976343faf590d362ad1b88e0e565caaf6fdff174100"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:orderSignificant",
+      "@type": [
+        "owl:DatatypeProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "odrl:LeftOperand"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "order significant"
+      },
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "True when the order of a list-valued right operand is significant. The property is absent for a right operand that denotes a set."
+      }
+    },
+    {
+      "@id": "veridas:parameterSlot",
+      "@type": [
+        "owl:ObjectProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "odrl:Action"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "parameter slot"
+      },
+      "rdfs:range": {
+        "@id": "veridas:ParameterSlot"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Relates an action of the profile to one of its parameter slots."
+      }
+    },
+    {
+      "@id": "veridas:program",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "program"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The certified program that checks the data operation. The right operand is its digest, which identifies it in the Data App Store: an element of the scalar field of the proof system as 32 bytes, most significant first."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:hexBinary"
+      }
+    },
+    {
+      "@id": "veridas:pseudonymize",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:Action"
+      ],
+      "odrl:includedIn": {
+        "@id": "odrl:derive"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "pseudonymize"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "To derive from a dataset Asset a dataset in which the non-null values of one attribute are replaced by keyed hashes under a secret key that a commitment fixes. Pseudonymization is not anonymization, hence the action is included in odrl:derive."
+      },
+      "veridas:parameterSlot": [
+        {
+          "@id": "_:cb1a2c06a419b9facdbef161ce109d7ec19b88a0d2d22056cee29b9428cc44d75ca"
+        },
+        {
+          "@id": "_:cb2184b958cd30ad6ad7ed59d4cf8430c7e3b2c959e19014e7d5ce4c0469e08b23"
+        },
+        {
+          "@id": "_:cbfe2ddf0e3a4da494d9d79bdd112f898715a11878d5b3b709d272800b18222ef5"
+        }
+      ]
+    },
+    {
+      "@id": "veridas:pseudonymizedAttribute",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "pseudonymized attribute"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The name of the attribute whose values the operation replaces by keyed hashes."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:quasiIdentifiers",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "quasi-identifiers"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The set of attribute names, one to three of the retained attributes, over which the classes of the output dataset are formed. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:listValued": true,
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:recordScope",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "record scope"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The predicate that selects the records which enter the operation. The right operand is a JSON array of one or two clauses, and a record is in scope when it satisfies all of them. A clause is an object with the members attribute, an attribute name, operator, one of eq, gteq and lteq, and value, a non-negative integer. Absence of the refinement selects all records."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "veridas:requiredAttributes",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "required attributes"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The set of attribute names that every record of the Asset carries with a non-null value. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:listValued": true,
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:retainedAttributes",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "retained attributes"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The set of attribute names that the records of the output dataset carry. The right operand lists the names without repetition, and the operator eq compares the two sets, so the order of the list is not significant."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:listValued": true,
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:rightOperandDatatype",
+      "@type": [
+        "owl:AnnotationProperty",
+        "skos:Concept"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "right operand datatype"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The datatype of the right operand, or of its elements for a list. The value is the IRI of the datatype."
+      }
+    },
+    {
+      "@id": "veridas:schemaDigest",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "schema digest"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The digest of the schema that the Asset conforms to, a field element as 32 bytes, most significant first."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:hexBinary"
+      }
+    },
+    {
+      "@id": "veridas:slotOperand",
+      "@type": [
+        "owl:ObjectProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "veridas:ParameterSlot"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "slot operand"
+      },
+      "rdfs:range": {
+        "@id": "odrl:LeftOperand"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The left operand of the refinement that fixes the parameter of a slot."
+      }
+    },
+    {
+      "@id": "veridas:slotOptional",
+      "@type": [
+        "owl:DatatypeProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "veridas:ParameterSlot"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "slot optional"
+      },
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "True when the refinement of the slot may be absent. The property is absent for a required slot."
+      }
+    },
+    {
+      "@id": "veridas:slotPosition",
+      "@type": [
+        "owl:DatatypeProperty",
+        "skos:Concept"
+      ],
+      "rdfs:domain": {
+        "@id": "veridas:ParameterSlot"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "slot position"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The position of a slot among the parameters of an action, counted from 1. The program occupies position 1 and is not part of the parameter vector. The other positions order the entries of the vector."
+      }
+    },
+    {
+      "@id": "veridas:suppressedShare",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "suppressed share"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The share of the records of the input dataset that are absent from the output dataset. The right operand is a decimal from 0 to 1, with 1 excluded, and at most six digits after the point."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:lteq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "veridas:timestampAttribute",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "timestamp attribute"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The name of the attribute that carries the time of a record, in seconds since 1970-01-01T00:00:00Z."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "veridas:valueRanges",
+      "@type": [
+        "owl:NamedIndividual",
+        "skos:Concept",
+        "odrl:LeftOperand"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/veridas/odrl-profile"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "value ranges"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The closed intervals within which the values of the listed attributes lie in every record. The right operand is a JSON array of one to four objects with the members attribute, an attribute name, and min and max, non-negative integers. A null value counts as 0."
+      },
+      "veridas:admittedOperator": {
+        "@id": "odrl:eq"
+      },
+      "veridas:rightOperandDatatype": {
+        "@id": "rdf:JSON"
+      }
+    }
+  ]
+}

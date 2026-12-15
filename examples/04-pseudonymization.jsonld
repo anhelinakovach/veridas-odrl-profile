@@ -1,0 +1,55 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://w3id.org/veridas/odrl-profile/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "https://example.org/agreements/veridas/04-pseudonymization",
+  "profile": "https://w3id.org/veridas/odrl-profile",
+  "dct:title": "04-pseudonymization",
+  "dct:description": "The consumer may use the asset. Before use the consumer must replace the identifier attribute by keyed hashes under a key that the commitment fixes.",
+  "permission": [
+    {
+      "@type": "Permission",
+      "assigner": "https://example.org/parties/provider",
+      "assignee": "https://example.org/parties/consumer",
+      "target": "https://example.org/assets/adult-census",
+      "action": "use",
+      "duty": [
+        {
+          "@type": "Duty",
+          "target": "https://example.org/assets/adult-census",
+          "action": {
+            "rdf:value": {
+              "@id": "veridas:pseudonymize"
+            },
+            "refinement": [
+              {
+                "leftOperand": "program",
+                "operator": "eq",
+                "rightOperand": {
+                  "@value": "16a3aa0efe4c2e82afd00160f666a817514bcaf2c972f96596f7efe96e6a4658",
+                  "@type": "xsd:hexBinary"
+                }
+              },
+              {
+                "leftOperand": "pseudonymizedAttribute",
+                "operator": "eq",
+                "rightOperand": "id"
+              },
+              {
+                "leftOperand": "keyCommitment",
+                "operator": "eq",
+                "rightOperand": {
+                  "@value": "1b564fb96584facdab611592f825cb0563a28c60b5a073e9c5800cc763fbd652",
+                  "@type": "xsd:hexBinary"
+                }
+              }
+            ]
+          },
+          "output": "https://example.org/assets/adult-census-pseudonymized"
+        }
+      ]
+    }
+  ]
+}
