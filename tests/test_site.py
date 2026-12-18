@@ -212,7 +212,7 @@ def test_metadata_agrees_with_the_ontology():
 def test_page_reports_the_registration_state(monkeypatch):
     meta = dict(b.load_metadata())
     model, examples = b.build_model(v.load_profile()), b.describe_examples()
-    assert "is pending" in b.render_html(meta, model, examples)
+    assert "Registration" not in b.render_html(dict(meta, registration="pending"), model, examples)
     assert "Registered with the W3C ODRL Community Group" in b.render_html(dict(meta, registration="registered"), model, examples)
 
 

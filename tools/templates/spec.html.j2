@@ -23,7 +23,7 @@
 <dt>Namespace</dt><dd><code>{{ namespace }}</code></dd>
 <dt>Authors</dt><dd>{{ meta.creator }}</dd>
 <dt>License</dt><dd><a href="{{ meta.license }}">{{ meta.license_label }}</a></dd>
-<dt>Registration</dt><dd>{% if meta.registration == "registered" %}Registered with the W3C ODRL Community Group.{% else %}Registration with the W3C ODRL Community Group is pending.{% endif %}</dd>
+{% if meta.registration == "registered" %}<dt>Registration</dt><dd>Registered with the W3C ODRL Community Group.</dd>{% endif %}
 </dl>
 <nav aria-label="Contents">
 <ul>

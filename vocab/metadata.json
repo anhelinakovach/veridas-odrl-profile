@@ -3,7 +3,7 @@
   "identifier": "https://w3id.org/veridas/odrl-profile",
   "namespace": "https://w3id.org/veridas/ns#",
   "version": "0.1.0",
-  "status": "Draft",
+  "status": "Published",
   "modified": "2026-12-15",
   "creator": "Anhelina Kovach",
   "license": "https://creativecommons.org/licenses/by/4.0/",
