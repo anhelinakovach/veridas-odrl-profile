@@ -196,7 +196,6 @@ def prof_graph(meta, examples, versioned):
     for predicate in (DCTERMS.title, DCTERMS.description):
         graph.add((node, predicate, profile.value(node, predicate)))
     graph.add((node, PROF.isProfileOf, ODRL_CORE))
-    graph.add((node, DCTERMS.creator, Literal(meta["creator"])))
     graph.add((node, DCTERMS.license, URIRef(meta["license"])))
     graph.add((node, OWL.versionInfo, Literal(meta["version"])))
     graph.add((node, DCTERMS.modified, Literal(meta["modified"], datatype=XSD.date)))

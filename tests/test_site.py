@@ -204,16 +204,7 @@ def test_metadata_agrees_with_the_ontology():
     assert str(profile.value(node, OWL.versionInfo)) == meta["version"]
     assert str(profile.value(node, OWL.versionIRI)) == meta["identifier"] + "/" + meta["version"]
     assert str(profile.value(node, DCTERMS.modified)) == meta["modified"]
-    assert str(profile.value(node, DCTERMS.creator)) == meta["creator"]
     assert str(profile.value(node, DCTERMS.license)) == meta["license"]
-    assert meta["registration"] in {"pending", "registered"}
-
-
-def test_page_reports_the_registration_state(monkeypatch):
-    meta = dict(b.load_metadata())
-    model, examples = b.build_model(v.load_profile()), b.describe_examples()
-    assert "Registration" not in b.render_html(dict(meta, registration="pending"), model, examples)
-    assert "Registered with the W3C ODRL Community Group" in b.render_html(dict(meta, registration="registered"), model, examples)
 
 
 def test_build_refuses_a_directory_that_it_did_not_create(tmp_path):

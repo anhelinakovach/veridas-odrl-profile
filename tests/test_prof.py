@@ -35,7 +35,7 @@ def test_exactly_one_profile_with_the_identifier_of_the_ontology(site):
 
 def test_profile_metadata_agrees_with_the_ontology(site):
     graph, profile, node = description(site), v.load_profile(), URIRef(v.PROFILE_IRI)
-    for predicate in (DCTERMS.title, DCTERMS.description, DCTERMS.creator, DCTERMS.license, DCTERMS.modified,
+    for predicate in (DCTERMS.title, DCTERMS.description, DCTERMS.license, DCTERMS.modified,
                       OWL.versionInfo):
         assert graph.value(node, predicate) == profile.value(node, predicate), predicate
 
