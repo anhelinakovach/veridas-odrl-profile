@@ -126,9 +126,6 @@
   <rdf:Description rdf:about="http://purl.org/dc/terms/conformsTo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/dc/terms/description">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
   </rdf:Description>
@@ -550,7 +547,6 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/veridas/odrl-profile">
     <dct:conformsTo rdf:resource="https://www.w3.org/TR/odrl-model/" />
-    <dct:creator>Anhelina Kovach</dct:creator>
     <dct:description xml:lang="en">ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand.</dct:description>
     <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/" />
     <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-15</dct:modified>

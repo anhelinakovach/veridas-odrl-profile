@@ -211,10 +211,6 @@
       "@type": "owl:AnnotationProperty"
     },
     {
-      "@id": "dct:creator",
-      "@type": "owl:AnnotationProperty"
-    },
-    {
       "@id": "dct:description",
       "@type": "owl:AnnotationProperty"
     },
@@ -239,7 +235,6 @@
       "dct:conformsTo": {
         "@id": "https://www.w3.org/TR/odrl-model/"
       },
-      "dct:creator": "Anhelina Kovach",
       "dct:description": {
         "@language": "en",
         "@value": "ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand."

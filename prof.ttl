@@ -6,7 +6,6 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/veridas/odrl-profile> a prof:Profile ;
-    dct:creator "Anhelina Kovach" ;
     dct:description "ODRL 2.2 profile for duties whose action is exercised by a data operation that a zero-knowledge proof can attest. It specializes the ODRL actions anonymize, derive and use, and defines the left operands that refine them. Every right operand is a literal, so that a policy keeps its parameters through connectors that store the lexical form of a right operand."@en ;
     dct:issued "2026-12-15"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
