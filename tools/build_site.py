@@ -7,6 +7,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import isomorphic, to_canonical_graph
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
@@ -219,9 +220,31 @@ def prof_graph(meta, examples, versioned):
     return graph
 
 
+TOKEN = re.compile(r'("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(true|false|null)')
+
+
+def json_block(source):
+    out, last = [], 0
+    for match in TOKEN.finditer(source):
+        out.append(str(escape(source[last:match.start()])))
+        string, colon, number, literal = match.groups()
+        if string is not None and colon is not None:
+            css = "kw" if string.startswith('"@') else "k"
+            out.append(f'<span class="{css}">{escape(string)}</span>{escape(colon)}')
+        elif string is not None:
+            css = "z" if string.startswith('"veridas:') or "w3id.org/veridas/" in string else "s"
+            out.append(f'<span class="{css}">{escape(string)}</span>')
+        else:
+            out.append(f'<span class="n">{escape(number or literal)}</span>')
+        last = match.end()
+    out.append(str(escape(source[last:])))
+    return Markup('<pre class="json"><code>' + "".join(out).rstrip() + "</code></pre>")
+
+
 def render_html(meta, model, examples):
     environment = Environment(loader=FileSystemLoader(Path(__file__).with_name("templates")), autoescape=True,
                               undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+    environment.filters["json_block"] = json_block
     profile = v.load_profile()
     negatives = json.loads((v.ROOT / "examples" / "negative" / "manifest.json").read_text())
     return environment.get_template("spec.html.j2").render(

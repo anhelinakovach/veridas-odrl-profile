@@ -18,6 +18,7 @@
   --accent: #0b5cad;
   --code: #f3f5f7;
   --mark: #fff3bf;
+  --str: #1f6f43;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -28,6 +29,7 @@
     --accent: #6db3f2;
     --code: #19202a;
     --mark: #4a3f10;
+    --str: #8fcf9f;
   }
 }
 * { box-sizing: border-box; }
@@ -44,7 +46,6 @@ header nav { padding: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.25rem; }
 h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
 h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
-p, li, dd { max-width: 48rem; }
 a { color: var(--accent); }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 code { background: var(--code); padding: 0.1em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
@@ -71,13 +72,24 @@ main { padding-bottom: 3rem; }
   dl.meta { grid-template-columns: 1fr; gap: 0; }
   dl.meta dd { margin-bottom: 0.5rem; }
 }
+details { margin: 0.5rem 0; border: 1px solid var(--line); border-radius: 4px; padding: 0.4rem 0.8rem; }
+details[open] { padding-bottom: 0.6rem; }
+summary { cursor: pointer; font-weight: 600; }
+details > p { margin: 0.5rem 0 0; }
+details pre { margin: 0.5rem 0 0; }
+details:target { background: var(--mark); }
+pre.json .k { color: var(--accent); }
+pre.json .kw { color: var(--muted); }
+pre.json .s { color: var(--str); }
+pre.json .n { color: var(--accent); }
+pre.json .z { color: var(--fg); background: var(--mark); border-radius: 2px; font-weight: 600; }
 
 </style>
 </head>
 <body>
 <header>
 <h1>VERIDAS ODRL Profile</h1>
-<p class="status">Published, version 0.1.0, last modified 15 December 2026</p>
+<p class="status">Published, version 0.1.0</p>
 <dl class="meta">
 <dt>This version</dt><dd><a href="https://w3id.org/veridas/odrl-profile/0.1.0">https://w3id.org/veridas/odrl-profile/0.1.0</a></dd>
 <dt>Latest version</dt><dd><a href="https://w3id.org/veridas/odrl-profile">https://w3id.org/veridas/odrl-profile</a></dd>
@@ -88,16 +100,14 @@ main { padding-bottom: 3rem; }
 <ul>
 <li><a href="#overview">Overview</a></li>
 <li><a href="#terminology">Terminology</a></li>
-<li><a href="#odrl">ODRL terms</a></li>
 <li><a href="#policy">Writing a Policy</a></li>
 <li><a href="#actions">Actions</a></li>
 <li><a href="#left-operands">Left operands</a></li>
 <li><a href="#classes">Classes</a></li>
 <li><a href="#properties">Properties</a></li>
 <li><a href="#parameters">Parameter vector</a></li>
-<li><a href="#conformance">Conformance</a></li>
 <li><a href="#examples">Examples</a></li>
-<li><a href="#downloads">Downloads</a></li>
+<li><a href="#odrl">ODRL terms</a></li>
 </ul>
 </nav>
 </header>
@@ -126,117 +136,100 @@ main { padding-bottom: 3rem; }
 <p>Data operation and program are not ODRL concepts. The profile relates them to ODRL through the Action and its refinements.</p>
 </section>
 
-<section id="odrl">
-<h2>ODRL terms</h2>
-<p>Every action of the profile is included in the ODRL action that its entry names. The profile adopts the following terms of the ODRL Common Vocabulary, which the ODRL Core Profile does not contain.</p>
-<div class="scroll">
-<table>
-<thead><tr><th>Term</th><th>Kind</th><th>Definition in the ODRL Vocabulary</th></tr></thead>
-<tbody>
-<tr><td><code>odrl:anonymize</code></td><td>action</td><td class="def">To anonymize all or parts of the Asset.</td></tr>
-<tr><td><code>odrl:archive</code></td><td>action</td><td class="def">To store the Asset (in a non-transient form).</td></tr>
-<tr><td><code>odrl:derive</code></td><td>action</td><td class="def">To create a new derivative Asset from this Asset and to edit or modify the derivative.</td></tr>
-<tr><td><code>odrl:distribute</code></td><td>action</td><td class="def">To supply the Asset to third-parties.</td></tr>
-<tr><td><code>odrl:output</code></td><td>property</td><td class="def">The output property specifies the Asset which is created from the output of the Action.</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-
 <section id="policy">
 <h2>Writing a Policy</h2>
 <p>The following Policy is the first of the examples. The consumer may distribute the asset after k-anonymizing it.</p>
-<pre><code>{
-  &#34;@context&#34;: [
-    &#34;http://www.w3.org/ns/odrl.jsonld&#34;,
-    &#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
   ],
-  &#34;@type&#34;: &#34;Agreement&#34;,
-  &#34;uid&#34;: &#34;https://example.org/agreements/veridas/01-k-anonymization&#34;,
-  &#34;profile&#34;: &#34;https://w3id.org/veridas/odrl-profile&#34;,
-  &#34;dct:title&#34;: &#34;01-k-anonymization&#34;,
-  &#34;dct:description&#34;: &#34;The consumer may distribute the asset. Before distribution the consumer must k-anonymize it, and the attested program checks that every class over age and education holds at least 5 records.&#34;,
-  &#34;permission&#34;: [
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/01-k-anonymization&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;01-k-anonymization&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The consumer may distribute the asset. Before distribution the consumer must k-anonymize it, and the attested program checks that every class over age and education holds at least 5 records.&#34;</span>,
+  <span class="k">&#34;permission&#34;</span>: [
     {
-      &#34;@type&#34;: &#34;Permission&#34;,
-      &#34;assigner&#34;: &#34;https://example.org/parties/provider&#34;,
-      &#34;assignee&#34;: &#34;https://example.org/parties/consumer&#34;,
-      &#34;target&#34;: &#34;https://example.org/assets/adult-census&#34;,
-      &#34;action&#34;: &#34;distribute&#34;,
-      &#34;duty&#34;: [
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;distribute&#34;</span>,
+      <span class="k">&#34;duty&#34;</span>: [
         {
-          &#34;@type&#34;: &#34;Duty&#34;,
-          &#34;target&#34;: &#34;https://example.org/assets/adult-census&#34;,
-          &#34;action&#34;: {
-            &#34;rdf:value&#34;: {
-              &#34;@id&#34;: &#34;veridas:kAnonymize&#34;
+          <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+          <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+          <span class="k">&#34;action&#34;</span>: {
+            <span class="k">&#34;rdf:value&#34;</span>: {
+              <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:kAnonymize&#34;</span>
             },
-            &#34;refinement&#34;: [
+            <span class="k">&#34;refinement&#34;</span>: [
               {
-                &#34;leftOperand&#34;: &#34;program&#34;,
-                &#34;operator&#34;: &#34;eq&#34;,
-                &#34;rightOperand&#34;: {
-                  &#34;@value&#34;: &#34;18d68b9d8e98b51dbf555970750c3c8d2295ed46f6b7a94a899767ff44b650e6&#34;,
-                  &#34;@type&#34;: &#34;xsd:hexBinary&#34;
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;18d68b9d8e98b51dbf555970750c3c8d2295ed46f6b7a94a899767ff44b650e6&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
                 }
               },
               {
-                &#34;leftOperand&#34;: &#34;retainedAttributes&#34;,
-                &#34;operator&#34;: &#34;eq&#34;,
-                &#34;rightOperand&#34;: {
-                  &#34;@list&#34;: [
-                    &#34;age&#34;,
-                    &#34;education_num&#34;,
-                    &#34;sex&#34;,
-                    &#34;occupation&#34;
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;retainedAttributes&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@list&#34;</span>: [
+                    <span class="s">&#34;age&#34;</span>,
+                    <span class="s">&#34;education_num&#34;</span>,
+                    <span class="s">&#34;sex&#34;</span>,
+                    <span class="s">&#34;occupation&#34;</span>
                   ]
                 }
               },
               {
-                &#34;leftOperand&#34;: &#34;quasiIdentifiers&#34;,
-                &#34;operator&#34;: &#34;eq&#34;,
-                &#34;rightOperand&#34;: {
-                  &#34;@list&#34;: [
-                    &#34;age&#34;,
-                    &#34;education_num&#34;
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;quasiIdentifiers&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@list&#34;</span>: [
+                    <span class="s">&#34;age&#34;</span>,
+                    <span class="s">&#34;education_num&#34;</span>
                   ]
                 }
               },
               {
-                &#34;leftOperand&#34;: &#34;generalization&#34;,
-                &#34;operator&#34;: &#34;eq&#34;,
-                &#34;rightOperand&#34;: {
-                  &#34;@value&#34;: {
-                    &#34;age&#34;: [
-                      5,
-                      10,
-                      20
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;generalization&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: {
+                    <span class="k">&#34;age&#34;</span>: [
+                      <span class="n">5</span>,
+                      <span class="n">10</span>,
+                      <span class="n">20</span>
                     ],
-                    &#34;education_num&#34;: [
-                      2,
-                      4,
-                      8
+                    <span class="k">&#34;education_num&#34;</span>: [
+                      <span class="n">2</span>,
+                      <span class="n">4</span>,
+                      <span class="n">8</span>
                     ]
                   },
-                  &#34;@type&#34;: &#34;@json&#34;
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;@json&#34;</span>
                 }
               },
               {
-                &#34;leftOperand&#34;: &#34;minClassSize&#34;,
-                &#34;operator&#34;: &#34;gteq&#34;,
-                &#34;rightOperand&#34;: 5
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;minClassSize&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;gteq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: <span class="n">5</span>
               },
               {
-                &#34;leftOperand&#34;: &#34;suppressedShare&#34;,
-                &#34;operator&#34;: &#34;lteq&#34;,
-                &#34;rightOperand&#34;: {
-                  &#34;@value&#34;: &#34;0.02&#34;,
-                  &#34;@type&#34;: &#34;xsd:decimal&#34;
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;suppressedShare&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;lteq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;0.02&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:decimal&#34;</span>
                 }
               }
             ]
           },
-          &#34;output&#34;: &#34;https://example.org/assets/adult-census-k-anonymized&#34;
+          <span class="k">&#34;output&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-k-anonymized&#34;</span>
         }
       ]
     }
@@ -428,18 +421,6 @@ main { padding-bottom: 3rem; }
 <p>The order of the refinements in a Policy and the serialization of the Policy do not change the vector. The function <code>extract_theta</code> of the repository implements these rules.</p>
 </section>
 
-<section id="conformance">
-<h2>Conformance</h2>
-<p>A Policy conforms to the profile when it conforms to the <a href="https://www.w3.org/TR/odrl-model/">ODRL Information Model</a>, declares the profile, and meets the conditions below, which the <a href="shapes.ttl">SHACL shapes</a> of the profile check on the atomic form of the Policy.</p>
-<ul>
-<li>A rule has one action, and an obligation names its assignee.</li>
-<li>An action of the profile is refined on the left operands of its slots, at most once per left operand and on all required slots, with the operator, datatype and list form that the left operand declares, and without repeated list elements.</li>
-<li>Minimum class and group sizes are integers of at least 2, the suppressed share is a decimal from 0 to 1 with 1 excluded, digests have 32 bytes, the fold is <code>count</code>, <code>sum</code> or <code>mean</code>, and the cutoff is an instant in UTC with whole seconds.</li>
-<li>The quasi-identifiers of <code>veridas:kAnonymize</code> are retained attributes, and <code>veridas:aggregateStatistics</code> has a fold attribute exactly when the fold is <code>sum</code> or <code>mean</code>.</li>
-</ul>
-<p>The validator of the repository checks the members of the JSON literals, which SHACL does not reach.</p>
-</section>
-
 <section id="examples">
 <h2>Examples</h2>
 <div class="scroll">
@@ -455,26 +436,464 @@ main { padding-bottom: 3rem; }
 </tbody>
 </table>
 </div>
+<details id="example-01-k-anonymization"><summary>01-k-anonymization</summary>
+<p><a href="examples/01-k-anonymization.jsonld">examples/01-k-anonymization.jsonld</a></p>
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
+  ],
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/01-k-anonymization&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;01-k-anonymization&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The consumer may distribute the asset. Before distribution the consumer must k-anonymize it, and the attested program checks that every class over age and education holds at least 5 records.&#34;</span>,
+  <span class="k">&#34;permission&#34;</span>: [
+    {
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;distribute&#34;</span>,
+      <span class="k">&#34;duty&#34;</span>: [
+        {
+          <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+          <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+          <span class="k">&#34;action&#34;</span>: {
+            <span class="k">&#34;rdf:value&#34;</span>: {
+              <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:kAnonymize&#34;</span>
+            },
+            <span class="k">&#34;refinement&#34;</span>: [
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;18d68b9d8e98b51dbf555970750c3c8d2295ed46f6b7a94a899767ff44b650e6&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;retainedAttributes&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@list&#34;</span>: [
+                    <span class="s">&#34;age&#34;</span>,
+                    <span class="s">&#34;education_num&#34;</span>,
+                    <span class="s">&#34;sex&#34;</span>,
+                    <span class="s">&#34;occupation&#34;</span>
+                  ]
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;quasiIdentifiers&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@list&#34;</span>: [
+                    <span class="s">&#34;age&#34;</span>,
+                    <span class="s">&#34;education_num&#34;</span>
+                  ]
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;generalization&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: {
+                    <span class="k">&#34;age&#34;</span>: [
+                      <span class="n">5</span>,
+                      <span class="n">10</span>,
+                      <span class="n">20</span>
+                    ],
+                    <span class="k">&#34;education_num&#34;</span>: [
+                      <span class="n">2</span>,
+                      <span class="n">4</span>,
+                      <span class="n">8</span>
+                    ]
+                  },
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;@json&#34;</span>
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;minClassSize&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;gteq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: <span class="n">5</span>
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;suppressedShare&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;lteq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;0.02&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:decimal&#34;</span>
+                }
+              }
+            ]
+          },
+          <span class="k">&#34;output&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-k-anonymized&#34;</span>
+        }
+      ]
+    }
+  ]
+}</code></pre>
+</details>
+<details id="example-02-aggregation"><summary>02-aggregation</summary>
+<p><a href="examples/02-aggregation.jsonld">examples/02-aggregation.jsonld</a></p>
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
+  ],
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/02-aggregation&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;02-aggregation&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The provider must release the mean of the weekly hours per occupation over the records collected from 2025-06-15T15:06:40Z, restricted to occupations with at least 3 records. The consumer may use the released statistics.&#34;</span>,
+  <span class="k">&#34;obligation&#34;</span>: [
+    {
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: {
+        <span class="k">&#34;rdf:value&#34;</span>: {
+          <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:aggregateStatistics&#34;</span>
+        },
+        <span class="k">&#34;refinement&#34;</span>: [
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;2eb43ea4e06dbc66bf2eecbb745d0fc7dcd873c138de6280cc4cc6f7a0affc6d&#34;</span>,
+              <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+            }
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;recordScope&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@value&#34;</span>: [
+                {
+                  <span class="k">&#34;attribute&#34;</span>: <span class="s">&#34;collected&#34;</span>,
+                  <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;gteq&#34;</span>,
+                  <span class="k">&#34;value&#34;</span>: <span class="n">1750000000</span>
+                }
+              ],
+              <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;@json&#34;</span>
+            }
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;groupKey&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@list&#34;</span>: [
+                <span class="s">&#34;occupation&#34;</span>
+              ]
+            }
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;fold&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: <span class="s">&#34;mean&#34;</span>
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;foldAttribute&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: <span class="s">&#34;hours_per_week&#34;</span>
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;minGroupSize&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;gteq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: <span class="n">3</span>
+          }
+        ]
+      },
+      <span class="k">&#34;output&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-mean-hours-by-occupation&#34;</span>
+    }
+  ],
+  <span class="k">&#34;permission&#34;</span>: [
+    {
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-mean-hours-by-occupation&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;use&#34;</span>
+    }
+  ]
+}</code></pre>
+</details>
+<details id="example-03-minimization"><summary>03-minimization</summary>
+<p><a href="examples/03-minimization.jsonld">examples/03-minimization.jsonld</a></p>
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
+  ],
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/03-minimization&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;03-minimization&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The consumer may use the asset. Before use the consumer must reduce it to the attributes age, sex and occupation.&#34;</span>,
+  <span class="k">&#34;permission&#34;</span>: [
+    {
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;use&#34;</span>,
+      <span class="k">&#34;duty&#34;</span>: [
+        {
+          <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+          <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+          <span class="k">&#34;action&#34;</span>: {
+            <span class="k">&#34;rdf:value&#34;</span>: {
+              <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:minimize&#34;</span>
+            },
+            <span class="k">&#34;refinement&#34;</span>: [
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;1a4670eb8dab37c2bdae8ea36a6dc0c3c622ddf47319acf3922aca60c6530e1a&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;retainedAttributes&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@list&#34;</span>: [
+                    <span class="s">&#34;age&#34;</span>,
+                    <span class="s">&#34;sex&#34;</span>,
+                    <span class="s">&#34;occupation&#34;</span>
+                  ]
+                }
+              }
+            ]
+          },
+          <span class="k">&#34;output&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-minimized&#34;</span>
+        }
+      ]
+    }
+  ]
+}</code></pre>
+</details>
+<details id="example-04-pseudonymization"><summary>04-pseudonymization</summary>
+<p><a href="examples/04-pseudonymization.jsonld">examples/04-pseudonymization.jsonld</a></p>
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
+  ],
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/04-pseudonymization&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;04-pseudonymization&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The consumer may use the asset. Before use the consumer must replace the identifier attribute by keyed hashes under a key that the commitment fixes.&#34;</span>,
+  <span class="k">&#34;permission&#34;</span>: [
+    {
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;use&#34;</span>,
+      <span class="k">&#34;duty&#34;</span>: [
+        {
+          <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+          <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+          <span class="k">&#34;action&#34;</span>: {
+            <span class="k">&#34;rdf:value&#34;</span>: {
+              <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:pseudonymize&#34;</span>
+            },
+            <span class="k">&#34;refinement&#34;</span>: [
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;16a3aa0efe4c2e82afd00160f666a817514bcaf2c972f96596f7efe96e6a4658&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;pseudonymizedAttribute&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: <span class="s">&#34;id&#34;</span>
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;keyCommitment&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;1b564fb96584facdab611592f825cb0563a28c60b5a073e9c5800cc763fbd652&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+                }
+              }
+            ]
+          },
+          <span class="k">&#34;output&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-pseudonymized&#34;</span>
+        }
+      ]
+    }
+  ]
+}</code></pre>
+</details>
+<details id="example-05-quality-assertion"><summary>05-quality-assertion</summary>
+<p><a href="examples/05-quality-assertion.jsonld">examples/05-quality-assertion.jsonld</a></p>
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
+  ],
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/05-quality-assertion&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;05-quality-assertion&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The provider must assert the quality of the asset that it delivers, namely the presence of three attributes, bounds on two values and conformity to a schema. The consumer may use the asset.&#34;</span>,
+  <span class="k">&#34;obligation&#34;</span>: [
+    {
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: {
+        <span class="k">&#34;rdf:value&#34;</span>: {
+          <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:assertQuality&#34;</span>
+        },
+        <span class="k">&#34;refinement&#34;</span>: [
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;2f7b71917628778476b7355d73f9c96f3ee701fb5185c83bf24bda56bc9a5f02&#34;</span>,
+              <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+            }
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;requiredAttributes&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@list&#34;</span>: [
+                <span class="s">&#34;id&#34;</span>,
+                <span class="s">&#34;age&#34;</span>,
+                <span class="s">&#34;sex&#34;</span>
+              ]
+            }
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;valueRanges&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@value&#34;</span>: [
+                {
+                  <span class="k">&#34;attribute&#34;</span>: <span class="s">&#34;age&#34;</span>,
+                  <span class="k">&#34;min&#34;</span>: <span class="n">17</span>,
+                  <span class="k">&#34;max&#34;</span>: <span class="n">90</span>
+                },
+                {
+                  <span class="k">&#34;attribute&#34;</span>: <span class="s">&#34;hours_per_week&#34;</span>,
+                  <span class="k">&#34;min&#34;</span>: <span class="n">1</span>,
+                  <span class="k">&#34;max&#34;</span>: <span class="n">99</span>
+                }
+              ],
+              <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;@json&#34;</span>
+            }
+          },
+          {
+            <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;schemaDigest&#34;</span>,
+            <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+            <span class="k">&#34;rightOperand&#34;</span>: {
+              <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;123d1389891896c1712fb486e48dbcd9aec6556d14d7b12590dc99d82d513403&#34;</span>,
+              <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+            }
+          }
+        ]
+      }
+    }
+  ],
+  <span class="k">&#34;permission&#34;</span>: [
+    {
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;use&#34;</span>
+    }
+  ]
+}</code></pre>
+</details>
+<details id="example-06-retention-filter"><summary>06-retention-filter</summary>
+<p><a href="examples/06-retention-filter.jsonld">examples/06-retention-filter.jsonld</a></p>
+<pre class="json"><code>{
+  <span class="kw">&#34;@context&#34;</span>: [
+    <span class="s">&#34;http://www.w3.org/ns/odrl.jsonld&#34;</span>,
+    <span class="z">&#34;https://w3id.org/veridas/odrl-profile/context.jsonld&#34;</span>
+  ],
+  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Agreement&#34;</span>,
+  <span class="k">&#34;uid&#34;</span>: <span class="s">&#34;https://example.org/agreements/veridas/06-retention-filter&#34;</span>,
+  <span class="k">&#34;profile&#34;</span>: <span class="z">&#34;https://w3id.org/veridas/odrl-profile&#34;</span>,
+  <span class="k">&#34;dct:title&#34;</span>: <span class="s">&#34;06-retention-filter&#34;</span>,
+  <span class="k">&#34;dct:description&#34;</span>: <span class="s">&#34;The consumer may archive the asset. Before archiving the consumer must drop the records collected before 2025-06-15T15:06:40Z.&#34;</span>,
+  <span class="k">&#34;permission&#34;</span>: [
+    {
+      <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Permission&#34;</span>,
+      <span class="k">&#34;assigner&#34;</span>: <span class="s">&#34;https://example.org/parties/provider&#34;</span>,
+      <span class="k">&#34;assignee&#34;</span>: <span class="s">&#34;https://example.org/parties/consumer&#34;</span>,
+      <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+      <span class="k">&#34;action&#34;</span>: <span class="s">&#34;archive&#34;</span>,
+      <span class="k">&#34;duty&#34;</span>: [
+        {
+          <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;Duty&#34;</span>,
+          <span class="k">&#34;target&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census&#34;</span>,
+          <span class="k">&#34;action&#34;</span>: {
+            <span class="k">&#34;rdf:value&#34;</span>: {
+              <span class="kw">&#34;@id&#34;</span>: <span class="z">&#34;veridas:enforceRetention&#34;</span>
+            },
+            <span class="k">&#34;refinement&#34;</span>: [
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;program&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;2b5a8012cb91926994f6fb305fabc50af44306b33780d07ba253b4800f61d8bc&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:hexBinary&#34;</span>
+                }
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;timestampAttribute&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;eq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: <span class="s">&#34;collected&#34;</span>
+              },
+              {
+                <span class="k">&#34;leftOperand&#34;</span>: <span class="s">&#34;earliestTimestamp&#34;</span>,
+                <span class="k">&#34;operator&#34;</span>: <span class="s">&#34;gteq&#34;</span>,
+                <span class="k">&#34;rightOperand&#34;</span>: {
+                  <span class="kw">&#34;@value&#34;</span>: <span class="s">&#34;2025-06-15T15:06:40Z&#34;</span>,
+                  <span class="kw">&#34;@type&#34;</span>: <span class="s">&#34;xsd:dateTime&#34;</span>
+                }
+              }
+            ]
+          },
+          <span class="k">&#34;output&#34;</span>: <span class="s">&#34;https://example.org/assets/adult-census-retained&#34;</span>
+        }
+      ]
+    }
+  ]
+}</code></pre>
+</details>
 </section>
 
-<section id="downloads">
-<h2>Downloads</h2>
-<p>The persistent identifiers below resolve to the files of this site.</p>
+<section id="odrl">
+<h2>ODRL terms</h2>
+<p>Every action of the profile is included in the ODRL action that its entry names. The profile adopts the following terms of the ODRL Common Vocabulary, which the ODRL Core Profile does not contain.</p>
 <div class="scroll">
 <table>
-<thead><tr><th>Resource</th><th>Format</th><th>Persistent identifier</th></tr></thead>
+<thead><tr><th>Term</th><th>Kind</th><th>Definition in the ODRL Vocabulary</th></tr></thead>
 <tbody>
-<tr><td>Vocabulary</td><td>Turtle</td><td><a href="ontology.ttl">https://w3id.org/veridas/odrl-profile/ontology.ttl</a></td></tr>
-<tr><td>Vocabulary</td><td>JSON-LD</td><td><a href="ontology.jsonld">https://w3id.org/veridas/odrl-profile/ontology.jsonld</a></td></tr>
-<tr><td>Vocabulary</td><td>RDF/XML</td><td><a href="ontology.rdf">https://w3id.org/veridas/odrl-profile/ontology.rdf</a></td></tr>
-<tr><td>JSON-LD context</td><td>JSON-LD</td><td><a href="context.jsonld">https://w3id.org/veridas/odrl-profile/context.jsonld</a></td></tr>
-<tr><td>SHACL shapes</td><td>Turtle</td><td><a href="shapes.ttl">https://w3id.org/veridas/odrl-profile/shapes.ttl</a></td></tr>
-<tr><td>Profiles Vocabulary description</td><td>Turtle</td><td><a href="prof.ttl">https://w3id.org/veridas/odrl-profile/prof.ttl</a></td></tr>
+<tr><td><code>odrl:anonymize</code></td><td>action</td><td class="def">To anonymize all or parts of the Asset.</td></tr>
+<tr><td><code>odrl:archive</code></td><td>action</td><td class="def">To store the Asset (in a non-transient form).</td></tr>
+<tr><td><code>odrl:derive</code></td><td>action</td><td class="def">To create a new derivative Asset from this Asset and to edit or modify the derivative.</td></tr>
+<tr><td><code>odrl:distribute</code></td><td>action</td><td class="def">To supply the Asset to third-parties.</td></tr>
+<tr><td><code>odrl:output</code></td><td>property</td><td class="def">The output property specifies the Asset which is created from the output of the Action.</td></tr>
 </tbody>
 </table>
 </div>
 </section>
-
 
 </main>
 </body>

@@ -16,7 +16,7 @@
 {% macro ref(r) %}{% if r.href %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% else %}<code>{{ r.text }}</code>{% endif %}{% endmacro %}
 <header>
 <h1>{{ meta.title }}</h1>
-<p class="status">{{ meta.status }}, version {{ meta.version }}, last modified {{ meta.modified_text }}</p>
+<p class="status">{{ meta.status }}, version {{ meta.version }}</p>
 <dl class="meta">
 <dt>This version</dt><dd><a href="{{ persistent }}{{ meta.version }}">{{ persistent }}{{ meta.version }}</a></dd>
 <dt>Latest version</dt><dd><a href="{{ meta.identifier }}">{{ meta.identifier }}</a></dd>
@@ -27,16 +27,14 @@
 <ul>
 <li><a href="#overview">Overview</a></li>
 <li><a href="#terminology">Terminology</a></li>
-<li><a href="#odrl">ODRL terms</a></li>
 <li><a href="#policy">Writing a Policy</a></li>
 <li><a href="#actions">Actions</a></li>
 <li><a href="#left-operands">Left operands</a></li>
 <li><a href="#classes">Classes</a></li>
 <li><a href="#properties">Properties</a></li>
 <li><a href="#parameters">Parameter vector</a></li>
-<li><a href="#conformance">Conformance</a></li>
 <li><a href="#examples">Examples</a></li>
-<li><a href="#downloads">Downloads</a></li>
+<li><a href="#odrl">ODRL terms</a></li>
 </ul>
 </nav>
 </header>
@@ -65,25 +63,10 @@
 <p>Data operation and program are not ODRL concepts. The profile relates them to ODRL through the Action and its refinements.</p>
 </section>
 
-<section id="odrl">
-<h2>ODRL terms</h2>
-<p>Every action of the profile is included in the ODRL action that its entry names. The profile adopts the following terms of the ODRL Common Vocabulary, which the ODRL Core Profile does not contain.</p>
-<div class="scroll">
-<table>
-<thead><tr><th>Term</th><th>Kind</th><th>Definition in the ODRL Vocabulary</th></tr></thead>
-<tbody>
-{% for t in model.adopted %}
-<tr><td><code>{{ t.name }}</code></td><td>{{ t.kind }}</td><td class="def">{{ t.definition }}</td></tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-</section>
-
 <section id="policy">
 <h2>Writing a Policy</h2>
 <p>The following Policy is the first of the examples. The consumer may distribute the asset after k-anonymizing it.</p>
-<pre><code>{{ first.source }}</code></pre>
+{{ first.source|json_block }}
 <ul>
 <li>The property <code>profile</code> declares the profile.</li>
 <li>The Duty of the Permission is a pre-condition. The consumer must exercise <code>veridas:kAnonymize</code> on the target before distributing it, and <code>output</code> names the Asset that the operation creates.</li>
@@ -173,18 +156,6 @@
 <p>The order of the refinements in a Policy and the serialization of the Policy do not change the vector. The function <code>extract_theta</code> of the repository implements these rules.</p>
 </section>
 
-<section id="conformance">
-<h2>Conformance</h2>
-<p>A Policy conforms to the profile when it conforms to the <a href="https://www.w3.org/TR/odrl-model/">ODRL Information Model</a>, declares the profile, and meets the conditions below, which the <a href="shapes.ttl">SHACL shapes</a> of the profile check on the atomic form of the Policy.</p>
-<ul>
-<li>A rule has one action, and an obligation names its assignee.</li>
-<li>An action of the profile is refined on the left operands of its slots, at most once per left operand and on all required slots, with the operator, datatype and list form that the left operand declares, and without repeated list elements.</li>
-<li>Minimum class and group sizes are integers of at least 2, the suppressed share is a decimal from 0 to 1 with 1 excluded, digests have 32 bytes, the fold is <code>count</code>, <code>sum</code> or <code>mean</code>, and the cutoff is an instant in UTC with whole seconds.</li>
-<li>The quasi-identifiers of <code>veridas:kAnonymize</code> are retained attributes, and <code>veridas:aggregateStatistics</code> has a fold attribute exactly when the fold is <code>sum</code> or <code>mean</code>.</li>
-</ul>
-<p>The validator of the repository checks the members of the JSON literals, which SHACL does not reach.</p>
-</section>
-
 <section id="examples">
 <h2>Examples</h2>
 <div class="scroll">
@@ -197,23 +168,28 @@
 </tbody>
 </table>
 </div>
+{% for e in examples %}
+<details id="example-{{ e.file[:-7] }}"><summary>{{ e.title }}</summary>
+<p><a href="examples/{{ e.file }}">examples/{{ e.file }}</a></p>
+{{ e.source|json_block }}
+</details>
+{% endfor %}
 </section>
 
-<section id="downloads">
-<h2>Downloads</h2>
-<p>The persistent identifiers below resolve to the files of this site.</p>
+<section id="odrl">
+<h2>ODRL terms</h2>
+<p>Every action of the profile is included in the ODRL action that its entry names. The profile adopts the following terms of the ODRL Common Vocabulary, which the ODRL Core Profile does not contain.</p>
 <div class="scroll">
 <table>
-<thead><tr><th>Resource</th><th>Format</th><th>Persistent identifier</th></tr></thead>
+<thead><tr><th>Term</th><th>Kind</th><th>Definition in the ODRL Vocabulary</th></tr></thead>
 <tbody>
-{% for a in artifacts %}
-<tr><td>{{ a.label }}</td><td>{{ a.format }}</td><td><a href="{{ a.file }}">{{ persistent }}{{ a.file }}</a></td></tr>
+{% for t in model.adopted %}
+<tr><td><code>{{ t.name }}</code></td><td>{{ t.kind }}</td><td class="def">{{ t.definition }}</td></tr>
 {% endfor %}
 </tbody>
 </table>
 </div>
 </section>
-
 
 </main>
 </body>
